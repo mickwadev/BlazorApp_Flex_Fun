@@ -1,4 +1,6 @@
-﻿<h3>RenderFragmentFun</h3>
+﻿<div style="border: 2px solid #0590e1">
+    @KotIPies()
+</div>
 
 @code {
     RenderFragment JakaToMelodia(int ileNutek)
@@ -33,6 +35,19 @@
     }
     // Tu potrzeba @ gdy przechodzimy z c# na html, ale zamykać </h1> nie trzeba za pomocą @
     RenderFragment JednaCzyDwie(bool k) => k ? @<h1>🎵</h1>:@<h1>🎵🎵</h1>;
+
+    RenderFragment KotIPies()
+    {
+        // <text> powoduje, że pies i kot nie mają wspólnego rodzica
+        return @<text>
+            <h3>🐶</h3>
+            @for(int i=0;i<3;i++)
+            {
+                <span>🐈</span>
+            }
+            <h3>🐱</h3>
+        </text>;
+    }
 }
 
 
