@@ -1,0 +1,29 @@
+﻿
+<div id="grid-fun" >
+    @GenerujKomorki()
+</div>
+
+
+@code
+{
+    RenderFragment GenerujKomorki() => __builder =>
+    {
+        string str = "d";
+        // here @ is not needed
+         if (true)
+        {
+            <h1>@str</h1>;
+        }
+
+        for (int i = 0; i < 12; i++)
+        {
+            <Komorka />
+        }
+    };
+
+    RenderFragment QQQ()
+    {
+        return @<h1> test </h1>;
+    }
+}
+ 

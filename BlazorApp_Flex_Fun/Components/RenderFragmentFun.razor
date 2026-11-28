@@ -1,0 +1,38 @@
+﻿<h3>RenderFragmentFun</h3>
+
+@code {
+    RenderFragment JakaToMelodia(int ileNutek)
+    {
+        string superNutka = "🎼";
+        string nutka = "🎵";
+        if(ileNutek == 1)
+        {
+            // Tu przechodzę do html, potem do c# @nutka, ale że </h4> to koniec html ponownie to już sam ogarnie.
+            return @<h4 class="po-jednej-nutce">@superNutka</h4>;
+        }
+
+        return @<div> @for(int plim =0;plim<ileNutek; plim++)
+        {
+            <h3>@nutka</h3>
+        }
+        </div>;
+    }
+
+    RenderFragment PoJednejNutce()
+    {
+        string nutka = "🎵";
+        // Tu @ jest potrzebne, ponieważ linia nie zaczyna się od html
+        return @<div>
+            @* tu @ jest potrzebne, bo przechodzę na c# *@
+            @for (int plim = 0; plim < 5; plim++)
+            {
+                // Jeśli linia zaczyna się od html to @ nie jest potrzebne
+                <h3>@nutka</h3>
+            }
+        </div>;
+    }
+    // Tu potrzeba @ gdy przechodzimy z c# na html, ale zamykać </h1> nie trzeba za pomocą @
+    RenderFragment JednaCzyDwie(bool k) => k ? @<h1>🎵</h1>:@<h1>🎵🎵</h1>;
+}
+
+
