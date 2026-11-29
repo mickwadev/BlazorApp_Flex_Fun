@@ -10,7 +10,8 @@
     @* onchange wykonuje się kiedy puszczamy slider *@
     @* @onchange="() => SettingsChanged.InvokeAsync(Settings)" *@
     />
- 
+    <br />
+ <label>Grid height</label>
     <input type="range" step="1" min="10" max="500"
         @bind="Settings.GridHeight"
         @bind:event="oninput"
