@@ -1,5 +1,5 @@
 ﻿@rendermode InteractiveServer
-<div id="grid-fun" style="width:@(Settings.GridWidth)px; height:@(Settings.GridHeight)px">
+<div id="grid-fun" style="@Settings.ToCss()">
     @GenerujKomorki()
 </div>
 
