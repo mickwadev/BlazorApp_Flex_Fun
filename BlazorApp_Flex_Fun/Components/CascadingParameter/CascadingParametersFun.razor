@@ -29,10 +29,21 @@
         Owoc = nowyOwoc;
     }
 
+    async Task MamNowyOwocAsync(string nowyOwoc)
+    {
+        await Task.Delay(111);
+        Owoc = nowyOwoc;
+    }
+
     protected override void OnInitialized()
     {
         base.OnInitialized();
         // Tak tworzymy ten callback
         Kolbak = EventCallback.Factory.Create<string>(this, MamyNowyOwoc);
+
+
+        // Tak też zadziała:
+        EventCallback<string> c1 = EventCallback.Factory.Create<string>(this, () => { });
+        EventCallback<string> c2 = EventCallback.Factory.Create<string>(this, MamNowyOwocAsync);
     }
 }
