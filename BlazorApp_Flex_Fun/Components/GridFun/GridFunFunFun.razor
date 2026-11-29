@@ -1,0 +1,19 @@
+﻿@rendermode InteractiveServer
+<div id="grid-fun" style="width:@(Settings.GridWidth)px; height:@(Settings.GridHeight)px">
+    @GenerujKomorki()
+</div>
+
+@code {
+   [Parameter]
+   public GridSettings Settings { get; set; }
+        
+   RenderFragment GenerujKomorki() 
+   {
+        return@<text>
+        @for (int i = 0; i < 12; i++)
+        {
+                <Komorka />
+        }
+        </text>;
+   }
+}
