@@ -1,0 +1,12 @@
+﻿<h3>Trzeci @Imprezka</h3>
+<button @onclick="Klikniety">klik</button>
+
+@code {
+    [CascadingParameter]
+    public string Imprezka { get; set; }
+
+    void Klikniety()
+    {
+        Imprezka = "😎😎😎";
+    }
+}
