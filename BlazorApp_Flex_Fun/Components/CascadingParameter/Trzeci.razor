@@ -1,12 +1,29 @@
-﻿<h3>Trzeci @Imprezka</h3>
-<button @onclick="Klikniety">klik</button>
+﻿<h3>Trzeci</h3>
+
+<button @onclick='() => Kolbakkk.InvokeAsync("🍉")'>🍉</button>
+
+<button @onclick="@Klikniety1">🍊</button>
+<button @onclick="@Klikniety2">🍊</button>
+<button @onclick="@Klikniety3">🍇</button>
+<button @onclick="@Klikniety4">🍍</button>
 
 @code {
-    [CascadingParameter]
-    public string Imprezka { get; set; }
 
-    void Klikniety()
+    // co ciekawe, ta nazwa wcale nie musi się pokrywać z tym parametrem, ale pewnie lepiej jak się pokrywa
+    [CascadingParameter]
+    public EventCallback<string> Kolbakkk { get; set; }
+
+    async Task Klikniety1()
     {
-        Imprezka = "😎😎😎";
+        await Kolbakkk.InvokeAsync("🍊");
     }
+
+    async Task Klikniety2() => await Kolbakkk.InvokeAsync("🍊");
+
+    // To też działa, ale wolę wersję z pomarańczką
+    Task Klikniety3()
+    {
+        return Kolbakkk.InvokeAsync("🍇");
+    }
+    Task Klikniety4() => Kolbakkk.InvokeAsync("🍍");
 }

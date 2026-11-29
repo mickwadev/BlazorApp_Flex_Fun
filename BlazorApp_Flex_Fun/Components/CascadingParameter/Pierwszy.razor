@@ -1,6 +1,15 @@
-﻿<h3>Pierwszy @Imprezka</h3>
+﻿<h3>Pierwszy @QQ</h3>
+<div style="border:2px solid cyan">
+    <button @onclick='() => QQChanged.InvokeAsync("🥒")'>🥒</button>
+    <button @onclick='() => QQChanged.InvokeAsync("🥕")'>🥕</button>
+</div>
+
 <Drugi/>
 @code {
-    [CascadingParameter]
-    public string Imprezka { get; set; }
+
+    [Parameter, EditorRequired]
+    public string QQ { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<string> QQChanged { get; set; }
 }

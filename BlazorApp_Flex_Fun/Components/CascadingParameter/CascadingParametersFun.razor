@@ -1,7 +1,38 @@
-﻿<h3>CascadingParametersFun</h3>
-<CascadingValue Value="@Imprezka">
-    <Pierwszy/>
-</CascadingValue>
+﻿@rendermode InteractiveServer
+<h3>Owoc: @Owoc</h3>
+<h3>QQ: @DoQQ</h3>
+<h3>QQQ: @DoQQQ</h3>
+@*CascadingValue powoduje, że ten parametr jest widoczny we wszystkich dzieciakach
+    Drugi i trzeci nawet ich nie muszą mieć, a trzeci w hierachii go ma i tak :)
+*@
+     <CascadingValue Value="@Kolbak">
+        <Pierwszy @bind-QQ="@DoQQ" @bind-QQ:after="ZmianaQQ"/>
+        <Pierwszy @bind-QQ="@DoQQQ"/>
+    </CascadingValue>
+ 
 @code {
-    private string Imprezka = "🥳🥳🥳";
+    private string DoQQ = "🥔";
+    private string DoQQQ = "🥔";
+
+    // Jeśli to jest wysłane w :after to wykonane jest po ustawieniu wartości, ale przed StateHasChanged()
+    // StateHasChanged() wywoła callback więc tu ręcznie nie trzeba.
+    private void ZmianaQQ()
+    {
+        DoQQ += "🧅";
+    }
+
+    private string Owoc = "🍌";
+    private EventCallback<string> Kolbak;
+
+    void MamyNowyOwoc(string nowyOwoc)
+    {
+        Owoc = nowyOwoc;
+    }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        // Tak tworzymy ten callback
+        Kolbak = EventCallback.Factory.Create<string>(this, MamyNowyOwoc);
+    }
 }
