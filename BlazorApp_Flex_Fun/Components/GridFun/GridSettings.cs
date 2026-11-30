@@ -25,13 +25,15 @@ public class GridSettings
         return sb.ToString();
     }
 
-    private string GetGridTemplateColumns() => string.Join(" ", Columns.Select(c => $"{c.Value}{c.Unit.ToString().ToLower()}" ));
+    private string GetGridTemplateColumns() => string.Join(" ", Columns.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
 }
 
 public class ColumnData
 {
     public int Value { get; set; } = 20;
     public GridUnit Unit { get; set; } = GridUnit.Px;
+
+    public string DisplayUnit => Unit == GridUnit.Procent ? "%" : Unit.ToString().ToLower();
 }
 public enum GridUnit
 {

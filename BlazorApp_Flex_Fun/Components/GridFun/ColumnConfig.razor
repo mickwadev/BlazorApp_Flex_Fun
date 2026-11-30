@@ -3,7 +3,7 @@
 <select @bind="Data.Unit" @bind:after="()=> DataChanged.InvokeAsync(Data)">
     @foreach (var type in Enum.GetValues<GridUnit>())
     {
-        <option value="@type"> @DisplayUnit(type)</option>
+        <option value="@type"> @(CssHelpers.DisplayUnit(type))</option>
     }
 </select>
 </div>
