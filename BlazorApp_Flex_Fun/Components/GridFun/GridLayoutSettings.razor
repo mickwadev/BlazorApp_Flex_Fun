@@ -16,6 +16,11 @@
         @bind="Settings.GridHeight"
         @bind:event="oninput"
         @bind:after="()=> SettingsChanged.InvokeAsync(Settings)"/>
+        @*Dlaczego tu muszę mieć ten :after?
+            Bez tego tylko ten komponent jest powiadomiony o zmianach (za pomocą ParamChanged), w :after powiadamiam rodzica tego komponentu
+            że ma rodzica rodzica powiadomić.
+        *@
+    <PlusMinus Info="Columns count:" @bind-Param="Settings.GridWidth" Step="10" @bind-Param:after="() => SettingsChanged.InvokeAsync(Settings)" />
 @code 
 {
     [Parameter, EditorRequired]

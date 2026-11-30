@@ -1,0 +1,21 @@
+﻿<div style="display:inline-block; border:5px solid #632262;border-radius: 4px">
+    <span style="color:antiquewhite;">@Info</span>
+    @* <button> może mieć w środku jakiś content *@
+    <button @onclick="() => ParamChanged.InvokeAsync(Param+Step)">➕</button>
+    <button @onclick="() => ParamChanged.InvokeAsync(Param-Step)">➖</button>
+</div>
+
+@code {
+    [Parameter]
+    public int Param { get; set; }
+
+    @*Jak nie przypiszę tego parametru to się nie wywali na szczęście*@
+    [Parameter]
+    public EventCallback<int> ParamChanged { get; set; }
+
+    [Parameter]
+    public int Step { get; set; } = 1;
+
+    [Parameter]
+    public string Info { get; set; } = String.Empty;
+}
