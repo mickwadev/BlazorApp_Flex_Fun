@@ -25,7 +25,7 @@
     {
         // Tu trzeba zrobić ten tmp żeby nie przekazało 'i' przez referencję:
         var index = i;
-        <ColumnConfig @bind-Data="Settings.Columns[index]"/>
+        <ColumnConfig @bind-Data="Settings.Columns[index]" @bind-Data:after="() => SettingsChanged.InvokeAsync(Settings)"/>
     }
 @code 
 {
