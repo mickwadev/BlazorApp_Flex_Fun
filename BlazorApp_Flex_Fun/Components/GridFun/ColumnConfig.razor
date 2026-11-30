@@ -10,8 +10,8 @@
 
 @code {
     [Parameter, EditorRequired]
-    public ColumnData Data { get; set; }
+    public GridData Data { get; set; }
 
     [Parameter]
-    public EventCallback<ColumnData> DataChanged { get; set; }
+    public EventCallback<GridData> DataChanged { get; set; }
 }

@@ -8,11 +8,11 @@
 
 @code {
     [Parameter]
-    public List<ColumnData> Columns { get; set; }
+    public List<GridData> Columns { get; set; }
 
     @*Jak nie przypiszę tego parametru to się nie wywali na szczęście*@
     [Parameter]
-    public EventCallback<List<ColumnData>> ColumnsChanged { get; set; }
+    public EventCallback<List<GridData>> ColumnsChanged { get; set; }
 
     [Parameter]
     public string Info { get; set; } = String.Empty;
@@ -21,7 +21,7 @@
     {
         if (co == ColumnOperation.Add)
         {
-            Columns.Add(new ColumnData() { Value = 42, Unit = GridUnit.Px });
+            Columns.Add(new GridData() { Value = 42, Unit = GridUnit.Px });
         }
         else if(Columns.Count > 1)
         {

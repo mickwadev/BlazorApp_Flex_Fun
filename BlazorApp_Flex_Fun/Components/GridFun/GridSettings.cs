@@ -7,13 +7,19 @@ public class GridSettings
     public int GridWidth { get; set; } = 250;
     public int GridHeight { get; set; } = 250;
 
-    public List<ColumnData> Columns = new()
+    public List<GridData> Columns = new()
     {
-        new ColumnData(){Value=20, Unit=GridUnit.Px},
-        new ColumnData(){Value=20, Unit=GridUnit.Px},
-        new ColumnData(){Value=1, Unit=GridUnit.Fr},
-        new ColumnData(){Value=1, Unit=GridUnit.Fr}
+        new GridData(){Value=20, Unit=GridUnit.Px},
+        new GridData(){Value=20, Unit=GridUnit.Px},
+        new GridData(){Value=1, Unit=GridUnit.Fr},
+        new GridData(){Value=1, Unit=GridUnit.Fr}
     };
+
+    public List<GridData> Rows = new()
+    {
+        new GridData(){Value = 30, Unit = GridUnit.Px},
+        new GridData(){Value = 30, Unit = GridUnit.Px}
+    }; 
 
     public string ToCss()
     {
@@ -22,19 +28,23 @@ public class GridSettings
         sb.Append("display: grid;");
         sb.Append($"width:{GridWidth}px; height:{GridHeight}px;");
         sb.Append($"grid-template-columns: {GetGridTemplateColumns()};");
+        sb.Append($"grid-template-rows: {GetGridTemplateRows()}");
         return sb.ToString();
     }
 
     private string GetGridTemplateColumns() => string.Join(" ", Columns.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
+    private string GetGridTemplateRows() => string.Join(" ", Columns.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
 }
 
-public class ColumnData
+public class GridData
 {
     public int Value { get; set; } = 20;
     public GridUnit Unit { get; set; } = GridUnit.Px;
 
     public string DisplayUnit => Unit == GridUnit.Procent ? "%" : Unit.ToString().ToLower();
 }
+
+// grid-template-rows i grid-template-columns mają takie same jednostki
 public enum GridUnit
 {
     Px = 1,
