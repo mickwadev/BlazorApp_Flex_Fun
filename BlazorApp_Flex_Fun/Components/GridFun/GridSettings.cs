@@ -4,8 +4,8 @@ namespace BlazorApp_Flex_Fun.Components.GridFun;
 
 public class GridSettings
 {
-    public int GridWidth { get; set; } = 42;
-    public int GridHeight { get; set; } = 42;
+    public int GridWidth { get; set; } = 250;
+    public int GridHeight { get; set; } = 250;
 
     public List<ColumnData> Columns = new()
     {

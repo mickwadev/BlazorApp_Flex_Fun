@@ -1,6 +1,6 @@
 ﻿<h3>GridLayoutSettings</h3>
 <label>Grid width:</label>
-<input step="1" min="10" max="500" type="range" 
+<input step="1" min="10" max="900" type="range" 
     @bind="Settings.GridWidth" 
     @bind:event="oninput" 
     @* Uwaga! Wersje bez parametru też się kompiluje, ale będzie null >.< *@
@@ -10,12 +10,15 @@
     @* onchange wykonuje się kiedy puszczamy slider *@
     @* @onchange="() => SettingsChanged.InvokeAsync(Settings)" *@
     />
+    <span>@Settings.GridWidth</span>
     <br />
  <label>Grid height</label>
-    <input type="range" step="1" min="10" max="500"
+    <input type="range" step="1" min="10" max="900"
         @bind="Settings.GridHeight"
         @bind:event="oninput"
         @bind:after="()=> SettingsChanged.InvokeAsync(Settings)"/>
+
+<span>@Settings.GridHeight</span>
         @*Dlaczego tu muszę mieć ten :after?
             Bez tego tylko ten komponent jest powiadomiony o zmianach (za pomocą ParamChanged), w :after powiadamiam rodzica tego komponentu
             że ma rodzica rodzica powiadomić.
