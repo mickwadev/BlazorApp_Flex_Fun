@@ -21,6 +21,12 @@
             że ma rodzica rodzica powiadomić.
         *@
     <PlusMinus Info="Columns count:" @bind-Param="Settings.GridWidth" Step="10" @bind-Param:after="() => SettingsChanged.InvokeAsync(Settings)" />
+    @for(int i=0;i<Settings.Columns.Count;i++)
+    {
+        // Tu trzeba zrobić ten tmp żeby nie przekazało 'i' przez referencję:
+        var index = i;
+        <ColumnConfig @bind-Data="Settings.Columns[index]"/>
+    }
 @code 
 {
     [Parameter, EditorRequired]

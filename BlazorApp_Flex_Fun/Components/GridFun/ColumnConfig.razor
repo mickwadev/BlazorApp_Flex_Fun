@@ -1,0 +1,16 @@
+﻿@using BlazorApp_Flex_Fun.Components.GridFun
+@using BlazorApp_Flex_Fun.Components
+<select @bind="Data.Unit" @bind:after="()=> DataChanged.InvokeAsync(Data)">
+    @foreach (var type in Enum.GetValues<GridUnit>())
+    {
+        <option value="@type"> @DisplayUnit(type)</option>
+    }
+</select>
+
+@code {
+    [Parameter, EditorRequired]
+    public ColumnData Data { get; set; }
+
+    [Parameter]
+    public EventCallback<ColumnData> DataChanged { get; set; }
+}
