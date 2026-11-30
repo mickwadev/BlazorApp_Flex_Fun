@@ -20,7 +20,7 @@
             Bez tego tylko ten komponent jest powiadomiony o zmianach (za pomocą ParamChanged), w :after powiadamiam rodzica tego komponentu
             że ma rodzica rodzica powiadomić.
         *@
-    <PlusMinus Info="Columns count:" @bind-Param="Settings.GridWidth" Step="10" @bind-Param:after="() => SettingsChanged.InvokeAsync(Settings)" />
+<PlusMinus Info="Columns count:" @bind-Columns="Settings.Columns" @bind-Columns:after="() => SettingsChanged.InvokeAsync(Settings)" />
     @for(int i=0;i<Settings.Columns.Count;i++)
     {
         // Tu trzeba zrobić ten tmp żeby nie przekazało 'i' przez referencję:

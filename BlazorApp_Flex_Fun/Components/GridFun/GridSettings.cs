@@ -43,3 +43,9 @@ public enum GridUnit
     Vh = 6,
     Auto = 7
 }
+
+public enum ColumnOperation
+{
+    Add = 1,
+    Remove = 2
+}
