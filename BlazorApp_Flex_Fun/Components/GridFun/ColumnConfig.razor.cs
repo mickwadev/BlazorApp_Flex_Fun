@@ -1,6 +1,4 @@
-using BlazorApp_Flex_Fun.Components.GridFun;
-
-namespace BlazorApp_Flex_Fun.Components;
+namespace BlazorApp_Flex_Fun.Components.GridFun;
 
 public partial class ColumnConfig
 {
