@@ -1,26 +1,28 @@
-﻿<h3>GridLayoutSettings</h3>
-<label>Grid width:</label>
-<input step="1" min="10" max="900" type="range" 
-    @bind="Settings.GridWidth" 
-    @bind:event="oninput" 
-    @* Uwaga! Wersje bez parametru też się kompiluje, ale będzie null >.< *@
-    @* bind:after wykonuję przy każdej zmianie slidera *@
-    @bind:after="() => SettingsChanged.InvokeAsync(Settings)"
+﻿<div style="display:block;">
+    <label>Grid width:</label>
+    <input step="1" min="10" max="900" type="range" 
+        @bind="Settings.GridWidth" 
+        @bind:event="oninput" 
+        @* Uwaga! Wersje bez parametru też się kompiluje, ale będzie null >.< *@
+        @* bind:after wykonuję przy każdej zmianie slidera *@
+        @bind:after="() => SettingsChanged.InvokeAsync(Settings)"
 
-    @* onchange wykonuje się kiedy puszczamy slider *@
-    @* @onchange="() => SettingsChanged.InvokeAsync(Settings)" *@
-    />
-    <span>@Settings.GridWidth</span>
-    <br />
- <label>Grid height</label>
-    <input type="range" step="1" min="10" max="900"
-        @bind="Settings.GridHeight"
-        @bind:event="oninput"
-        @bind:after="()=> SettingsChanged.InvokeAsync(Settings)"/>
+        @* onchange wykonuje się kiedy puszczamy slider *@
+        @* @onchange="() => SettingsChanged.InvokeAsync(Settings)" *@
+        />
+        <span>@Settings.GridWidth</span>
+        <br />
+     <label>Grid height</label>
+        <input type="range" step="1" min="10" max="900"
+            @bind="Settings.GridHeight"
+            @bind:event="oninput"
+            @bind:after="()=> SettingsChanged.InvokeAsync(Settings)"/>
 
-<span>@Settings.GridHeight</span>
-<GridTemplateSettings TemplateType="Columns" @bind-Settings="Settings" />
-<GridTemplateSettings TemplateType="Rows" @bind-Settings="Settings" />
+    <span>@Settings.GridHeight</span>
+</div>
+@* Tu oczywiście trzeba poinformować rodzica, że zmieniły się ustawienia: *@
+<GridTemplateSettings TemplateType="DimensionType.Column" @bind-Settings="Settings.Columns" @bind-Settings:after="()=> SettingsChanged.InvokeAsync(Settings)" />
+<GridTemplateSettings TemplateType="DimensionType.Row" @bind-Settings="Settings.Rows" @bind-Settings:after="() => SettingsChanged.InvokeAsync(Settings)" />
 
 @code 
 {

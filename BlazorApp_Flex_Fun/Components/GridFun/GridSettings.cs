@@ -7,6 +7,11 @@ public class GridSettings
     public int GridWidth { get; set; } = 250;
     public int GridHeight { get; set; } = 250;
 
+    DimensionType GridAutoFlow { get; set; } = DimensionType.Row;
+
+    public int ColumnGap { get; set; } = 0;
+    public int RowGap { get; set; } = 0;
+
     public List<GridData> Columns = new()
     {
         new GridData(){Value=20, Unit=GridUnit.Px},
@@ -29,11 +34,22 @@ public class GridSettings
         sb.Append($"width:{GridWidth}px; height:{GridHeight}px;");
         sb.Append($"grid-template-columns: {GetGridTemplateColumns()};");
         sb.Append($"grid-template-rows: {GetGridTemplateRows()}");
+        if(RowGap > 0 || ColumnGap >0 )  sb.Append(GetGaps());
         return sb.ToString();
     }
 
     private string GetGridTemplateColumns() => string.Join(" ", Columns.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
-    private string GetGridTemplateRows() => string.Join(" ", Columns.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
+    private string GetGridTemplateRows() => string.Join(" ", Rows.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
+
+    private string GetGaps() => (RowGap, ColumnGap) switch
+    {
+        // Jeśli obie są ustawione, to można skrócić do tej postaci:
+        ( > 0 , >0) => $"gap: {RowGap}px {ColumnGap}px;",
+        ( >0, 0) => $"row-gap: {RowGap}px;",
+        (0, >0) => $"column-gap: {ColumnGap}px;",
+        _ => "coś nie tak 🤔"
+    };
+     
 }
 
 public class GridData
@@ -60,4 +76,10 @@ public enum ColumnOperation
 {
     Add = 1,
     Remove = 2
+}
+
+public enum DimensionType
+{
+    Column = 1,
+    Row = 2
 }
