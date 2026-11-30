@@ -39,8 +39,8 @@
 
     // Here I must invoke callback to inform parent about change:
     <div class="controls">
-
-        <label>flex-basis </label>
+        
+        <label>flex-basis<input type="checkbox" @bind="Opcje.Style.UseFixedFlexBasis" @bind:after="async () => { await OpcjeChanged.InvokeAsync(Opcje); }" /> </label>
     
         <input type="range" min="0" max="300" step="1"
             @bind="@(Opcje.Style.FlexBasis)" 

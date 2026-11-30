@@ -12,6 +12,9 @@ public class StyleValues
 
     public double FlexGrow { get; set; } = 1;
     public double FlexShrink { get; set; } = 1;
+    
+    // Jeśli false, to flex-basis:auto;
+    public bool UseFixedFlexBasis { get; set; }
     public int FlexBasis { get; set; } = 100;
 
     public int? Order { get; set; } = null;

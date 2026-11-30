@@ -43,7 +43,11 @@ public static class FlexHelpers
     public static MarkupString StyleFromValues(StyleValues sv)
     {
         StringBuilder sb = new StringBuilder();
-        sb.AppendHtmlNewLine($"flex-basis: {sv.FlexBasis}");
+        if(sv.UseFixedFlexBasis)
+        {
+            sb.AppendHtmlNewLine($"flex-basis: {sv.FlexBasis}");
+        }
+
         sb.AppendHtmlNewLine($"flex-grow: {sv.FlexGrow.ToString(CultureInfo.InvariantCulture)}");
         sb.AppendHtmlNewLine($"flex-shrink: {sv.FlexShrink.ToString(CultureInfo.InvariantCulture)}");
         if (sv.UseFixedWidth)
@@ -62,7 +66,10 @@ public static class FlexHelpers
     public static string CssStyleFromValues(StyleValues sv)
     {
         StringBuilder sb = new StringBuilder();
-        sb.Append($"flex-basis: {sv.FlexBasis}px; ");
+        if(sv.UseFixedFlexBasis)
+        {
+            sb.Append($"flex-basis: {sv.FlexBasis}px; ");
+        }
         sb.Append($"flex-grow: {sv.FlexGrow.ToString(CultureInfo.InvariantCulture)}; ");
         sb.Append($"flex-shrink: {sv.FlexShrink.ToString(CultureInfo.InvariantCulture)}; ");
         if (sv.UseFixedWidth)
