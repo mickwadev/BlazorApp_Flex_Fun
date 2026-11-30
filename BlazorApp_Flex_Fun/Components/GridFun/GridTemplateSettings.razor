@@ -1,0 +1,23 @@
+﻿@*Dlaczego tu muszę mieć ten :after?
+            Bez tego tylko ten komponent jest powiadomiony o zmianach (za pomocą ParamChanged), w :after powiadamiam rodzica tego komponentu
+            że ma rodzica rodzica powiadomić.
+        *@
+
+<PlusMinus Info="@TemplateType" @bind-Columns="Settings.Columns" @bind-Columns:after="() => SettingsChanged.InvokeAsync(Settings)" />
+@for (int i = 0; i < Settings.Columns.Count; i++)
+{
+    // Tu trzeba zrobić ten tmp żeby nie przekazało 'i' przez referencję:
+    var index = i;
+    <ColumnConfig @bind-Data="Settings.Columns[index]" @bind-Data:after="() => SettingsChanged.InvokeAsync(Settings)" />
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public GridSettings Settings { get; set; }
+
+    [Parameter]
+    public EventCallback<GridSettings> SettingsChanged { get; set; }
+
+    [Parameter]
+    public string TemplateType { get; set; }
+}

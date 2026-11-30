@@ -19,17 +19,9 @@
         @bind:after="()=> SettingsChanged.InvokeAsync(Settings)"/>
 
 <span>@Settings.GridHeight</span>
-        @*Dlaczego tu muszę mieć ten :after?
-            Bez tego tylko ten komponent jest powiadomiony o zmianach (za pomocą ParamChanged), w :after powiadamiam rodzica tego komponentu
-            że ma rodzica rodzica powiadomić.
-        *@
-<PlusMinus Info="Columns count:" @bind-Columns="Settings.Columns" @bind-Columns:after="() => SettingsChanged.InvokeAsync(Settings)" />
-    @for(int i=0;i<Settings.Columns.Count;i++)
-    {
-        // Tu trzeba zrobić ten tmp żeby nie przekazało 'i' przez referencję:
-        var index = i;
-        <ColumnConfig @bind-Data="Settings.Columns[index]" @bind-Data:after="() => SettingsChanged.InvokeAsync(Settings)"/>
-    }
+<GridTemplateSettings TemplateType="Columns" @bind-Settings="Settings" />
+<GridTemplateSettings TemplateType="Rows" @bind-Settings="Settings" />
+
 @code 
 {
     [Parameter, EditorRequired]
