@@ -1,13 +1,23 @@
 ﻿@rendermode InteractiveServer
 <PageTitle>Learn Flex 🤩</PageTitle>
-<JustifyAlignLogicBehindNames/>
+
 <p>Container settings:</p>
+<div class="container zmienne">
+
 @*Fot those inputs I do not need to inform that value has changed, because they are not inside other component*@
+<span>width</span>
 <input type="range" min="100" max="1000" step="1" @bind="@containerWidth" @bind:event="oninput"  />
+<span>@containerWidth</span>
+<span>height</span>
 <input type="range" min="100" max="1000" step="1" @bind="@containerHeight" @bind:event="oninput"  />
+<span>@containerHeight</span>
+<span>row-gap</span>
 <input type="range" min="0" max="100" step="1" @bind="@rowGap" @bind:event="oninput" />
+<span>@rowGap</span>
+<span>gap</span>
 <input type="range" min="0" max="100" step="1" @bind="@gap" @bind:event="oninput" />
-<p>@containerWidth x @containerHeight @rowGap @gap </p>
+<span>@gap</span>
+</div>
 <div style="display:flex;gap:5px;">
     <FlexPropertyComponent @bind-Wlasciwosc="flexDirection" ShowHint="ShowHint"/>
     <FlexPropertyComponent @bind-Wlasciwosc="flexWrap" ShowHint="ShowHint"/>
@@ -43,6 +53,7 @@
 {
     <p>flex-basis: @aktualnieWybranaRamka.Style.FlexBasis</p>
 }
+<JustifyAlignLogicBehindNames/>
 @code {
     public int containerWidth { get; set; } = 500;
     public int containerHeight { get; set; } = 222;

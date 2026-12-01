@@ -1,4 +1,10 @@
 /* CSS for Wszystko component */
+
+.zmienne
+{
+    --szerokosc: 75px;
+    --szerokosc-slidera:175px;
+}
 .rameczka
 {
     border:2px solid #12d5e9;
@@ -19,5 +25,11 @@
 
 p{
     color:bisque;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: var(--szerokosc) var(--szerokosc-slidera) auto;
+    color:antiquewhite;
 }
 
