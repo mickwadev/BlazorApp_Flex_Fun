@@ -7,7 +7,7 @@
         <p>@Hint</p>
             @foreach (var hint in hints)
         {
-        <p>📌@hint</p>
+        <p>📌@((MarkupString) hint)</p>
         }
     </div>
     }

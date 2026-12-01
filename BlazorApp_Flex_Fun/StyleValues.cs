@@ -10,7 +10,7 @@ public class StyleValues
     public bool UseFixedHeight { get; set; } = false;
     public int? Height { get; set; } = 100;// Random.Shared.Next(30, 100);
 
-    public double FlexGrow { get; set; } = 1;
+    public double FlexGrow { get; set; } = 0;
     public double FlexShrink { get; set; } = 1;
     
     // Jeśli false, to flex-basis:auto;

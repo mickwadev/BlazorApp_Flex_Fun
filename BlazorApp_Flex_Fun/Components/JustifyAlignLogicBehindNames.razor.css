@@ -1,0 +1,8 @@
+/* CSS for JustifyAlignLogicBehindNames component */
+dl{
+    color:antiquewhite;
+}
+
+dd::before {
+    content: "📯";
+}

@@ -6,11 +6,9 @@
 {
     <p> @Opcje.Owocek</p>
     <div style="display:block;width:344px; height:25px;">
-
-    <label style="width:211px;" >Use fixed width? <input type="checkbox"
-        checked="@Opcje.Style.UseFixedWidth"
-                                @onchange="OnWidthCheckboxChanged" />
-    </label>
+        <label >Use fixed width? 
+            <input type="checkbox" checked="@Opcje.Style.UseFixedWidth" @onchange="OnWidthCheckboxChanged" />
+        </label>
     @if(Opcje.Style.UseFixedWidth)
     {
         <button @onclick="() => { 
@@ -65,7 +63,9 @@
             @bind:event="oninput" @bind:after="async () => { await OpcjeChanged.InvokeAsync(Opcje); }" @bind:culture="System.Globalization.CultureInfo.InvariantCulture" />
         <span>@(Opcje.Style.FlexGrow.ToString(CultureInfo.InvariantCulture))</span>
     </div>
+    <div style="color:aliceblue;">
 
+    <span>self-align:</span>
     <InputRadioGroup @bind-Value="Opcje.Style.AlignSelf" @bind-Value:after="async () => await OpcjeChanged.InvokeAsync(Opcje)">
         @foreach(var align in Enum.GetValues<AlignSelf>())
         {
@@ -75,6 +75,7 @@
             </label>
         }
     </InputRadioGroup>
+    </div>
     
     
 }
