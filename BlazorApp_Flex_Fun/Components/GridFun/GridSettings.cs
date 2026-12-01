@@ -17,16 +17,16 @@ public class GridSettings
 
     public List<GridData> Columns = new()
     {
-        new GridData(){Value=20, Unit=GridUnit.Px},
-        new GridData(){Value=20, Unit=GridUnit.Px},
+        new GridData(){Value=42, Unit=GridUnit.Px},
+        new GridData(){Value=42, Unit=GridUnit.Px},
         new GridData(){Value=1, Unit=GridUnit.Fr},
         new GridData(){Value=1, Unit=GridUnit.Fr}
     };
 
     public List<GridData> Rows = new()
     {
-        new GridData(){Value = 30, Unit = GridUnit.Px},
-        new GridData(){Value = 30, Unit = GridUnit.Px}
+        new GridData(){Value = 42, Unit = GridUnit.Px},
+        new GridData(){Value = 42, Unit = GridUnit.Px}
     }; 
 
     public string ToCss()
@@ -63,7 +63,7 @@ public class GridSettings
 
 public class GridData
 {
-    public int Value { get; set; } = 20;
+    public int Value { get; set; } = 42;
     public GridUnit Unit { get; set; } = GridUnit.Px;
 
     public string DisplayUnit => Unit == GridUnit.Procent ? "%" : Unit.ToString().ToLower();

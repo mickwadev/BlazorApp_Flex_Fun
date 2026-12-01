@@ -20,6 +20,7 @@
     [Parameter]
     public EventCallback<OpcjeRamki> Wybrana { get; set; }
 
+    // This is set when parent is refreshed.
     [Parameter]
     public bool Selected { get; set; }
     string selectedStyle => Selected ? "border:dotted yellow 2px;" : "";

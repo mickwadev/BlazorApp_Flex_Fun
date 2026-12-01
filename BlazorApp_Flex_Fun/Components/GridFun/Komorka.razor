@@ -1,5 +1,15 @@
-﻿<div class="komorka">
-    🧶
+﻿<div class="komorka" @onclick="() => OnItemSelected.InvokeAsync(Data)">
+     @(Data.Content)
 </div>
 
+@code{
+    [Parameter, EditorRequired]
+    public GridItemData Data { get; set; }
 
+    [Parameter]
+    // This is set by parent
+    public bool IsSelected { get; set; }
+
+    [Parameter]
+    public EventCallback<GridItemData> OnItemSelected {get;set;}
+}

@@ -1,19 +1,39 @@
-﻿@rendermode InteractiveServer
+﻿
 <div id="grid-fun" style="@Settings.ToCss()">
-    @GenerujKomorki()
+        
+        @foreach(var d in dane)
+        {
+             <Komorka Data="@d" IsSelected =@(d == Wybrana) OnItemSelected="WybranaChanged"/>
+        }
+        
 </div>
 
 @code {
-   [Parameter]
-   public GridSettings Settings { get; set; }
-        
+    // Te parametry przychodzą od rodzica:
+    [Parameter]
+    public GridSettings Settings { get; set; }
+    [Parameter]
+    public GridItemData? Wybrana { get; set; }
+
+    // Tego nie muszę przekazywać od rodzica, zgadza się nazwa, więc Blazor sam to wygeneruje:
+    // I jak to wywołam z nową wartością to Wybrana się podmieni
+    [Parameter]
+    public EventCallback<GridItemData> WybranaChanged { get; set; }
+
+    List<GridItemData> dane;
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+        dane = GetGridItems();
+    }
+
+
    RenderFragment GenerujKomorki() 
    {
-        return@<text>
-        @for (int i = 0; i < 12; i++)
-        {
-                <Komorka />
-        }
+        return @<text>
+        <h1>This is not needed</h1>
+        <h2>..</h2>
         </text>;
    }
 }
