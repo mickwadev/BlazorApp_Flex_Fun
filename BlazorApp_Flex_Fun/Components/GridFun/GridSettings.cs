@@ -4,7 +4,10 @@ namespace BlazorApp_Flex_Fun.Components.GridFun;
 
 public class GridSettings
 {
+    public bool UseFixedWidth { get; set; } = true;
     public int GridWidth { get; set; } = 250;
+
+    public bool UseFixedHeight { get; set; } = true;
     public int GridHeight { get; set; } = 250;
 
     DimensionType GridAutoFlow { get; set; } = DimensionType.Row;
@@ -33,13 +36,19 @@ public class GridSettings
         sb.Append("display: grid;");
         sb.Append($"width:{GridWidth}px; height:{GridHeight}px;");
         sb.Append($"grid-template-columns: {GetGridTemplateColumns()};");
-        sb.Append($"grid-template-rows: {GetGridTemplateRows()}");
+        sb.Append($"grid-template-rows: {GetGridTemplateRows()};");
         if(RowGap > 0 || ColumnGap >0 )  sb.Append(GetGaps());
         return sb.ToString();
     }
 
-    private string GetGridTemplateColumns() => string.Join(" ", Columns.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
-    private string GetGridTemplateRows() => string.Join(" ", Rows.Select(c => $"{c.Value}{CssHelpers.DisplayUnit(c.Unit)}" ));
+    private string GetGridTemplateColumns() => string.Join(" ", Columns.Select(GetCssUnit));
+    private string GetGridTemplateRows() => string.Join(" ", Rows.Select(GetCssUnit));
+
+    private string GetCssUnit(GridData d)
+    {
+        if (d.Unit == GridUnit.Auto) return "auto";
+        return $"{d.Value}{CssHelpers.DisplayUnit(d.Unit)}";
+    }
 
     private string GetGaps() => (RowGap, ColumnGap) switch
     {

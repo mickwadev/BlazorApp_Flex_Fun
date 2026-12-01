@@ -19,7 +19,8 @@ public static class Hints
         ["align-content"] = new()
         { 
             "When 'no-wrap' is selected it does nothing",
-            "When 'wrap' is selected, controls how each row is alligned in cross axis"
+            "When 'wrap' is selected, controls how all rows are alligned in cross axis",
+            "stretch - rozdzieli wolne miejsce proporcjonalnie po każdym rzędzie. Te rzędy mogą się różnić wysokością. "
         }
 
     };

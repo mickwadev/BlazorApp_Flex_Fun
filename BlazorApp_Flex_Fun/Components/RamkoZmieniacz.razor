@@ -5,11 +5,13 @@
 @if (Opcje is not null)
 {
     <p> @Opcje.Owocek</p>
-    <label>Use fixed width? <input type="checkbox"
+    <div style="display:block;width:344px; height:25px;">
+
+    <label style="width:211px;" >Use fixed width? <input type="checkbox"
         checked="@Opcje.Style.UseFixedWidth"
                                 @onchange="OnWidthCheckboxChanged" />
     </label>
-    if(Opcje.Style.UseFixedWidth)
+    @if(Opcje.Style.UseFixedWidth)
     {
         <button @onclick="() => { 
             Opcje.Style.Width += 10;
@@ -19,13 +21,16 @@
             Opcje.Style.Width -= 10;
             OpcjeChanged.InvokeAsync(Opcje);
         }">➖</button>
+        <span>@Opcje.Style.Width</span>
     }
-    <label>
+    </div>
+    <div style="display:block;width:344px; height:25px;">
+    <label style="width:211px;">
         Use fixed height? 
         <input type="checkbox" checked="@Opcje.Style.UseFixedHeight"
                @onchange="OnHeightCheckboxChanged" />
     </label>
-    if(Opcje.Style.UseFixedHeight)
+    @if(Opcje.Style.UseFixedHeight)
     {
         <button @onclick="() => { 
             Opcje.Style.Height += 10;
@@ -35,7 +40,9 @@
             Opcje.Style.Height -= 10;
             OpcjeChanged.InvokeAsync(Opcje);
         }">➖</button>
+        <span>@Opcje.Style.Height</span>
     }
+    </div>
 
     // Here I must invoke callback to inform parent about change:
     <div class="controls">
