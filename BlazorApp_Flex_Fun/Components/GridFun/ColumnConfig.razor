@@ -1,6 +1,6 @@
 ﻿<div>
-<input style="width:55px;" type="text" @bind="Data.Value" @bind:event="oninput" @bind:after="() => DataChanged.InvokeAsync(Data)"/>
-<select @bind="Data.Unit" @bind:after="()=> DataChanged.InvokeAsync(Data)">
+    <input style="width:55px;" type="text" @bind="Data.Value" @bind:event="oninput" @bind:after="() => PoZmianieUstawien.InvokeAsync(Data)" />
+    <select @bind="Data.Unit" @bind:after="() => PoZmianieUstawien.InvokeAsync(Data)">
     @foreach (var type in Enum.GetValues<GridUnit>())
     {
         <option value="@type"> @(CssHelpers.DisplayUnit(type))</option>
@@ -13,5 +13,5 @@
     public GridData Data { get; set; }
 
     [Parameter]
-    public EventCallback<GridData> DataChanged { get; set; }
+    public EventCallback PoZmianieUstawien { get; set; }
 }

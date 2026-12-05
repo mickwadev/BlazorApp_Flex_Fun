@@ -2,14 +2,15 @@
     @*Dlaczego tu muszę mieć ten :after?
                 Bez tego tylko ten komponent jest powiadomiony o zmianach (za pomocą ParamChanged), w :after powiadamiam rodzica tego komponentu
                 że ma rodzica rodzica powiadomić.
+   NIE! after: to nie jest potrzebne, tu tylko mutujemy te ustawienia kolumn
             *@
 
-    <PlusMinus Info="@TemplateType.ToString()" @bind-Columns="Settings" @bind-Columns:after="() => SettingsZmiana.InvokeAsync()" />
-    @for (int i = 0; i < Settings.Count; i++)
+    <PlusMinus Info="@TemplateType.ToString()" Columns="Settings" PoZmianieUstawien="SettingsZmiana" />
+
+
+    @foreach(var setting in Settings)
     {
-        // Tu trzeba zrobić ten tmp żeby nie przekazało 'i' przez referencję:
-        var index = i;
-        <ColumnConfig @bind-Data="Settings[index]" @bind-Data:after="() => SettingsZmiana.InvokeAsync()" />
+        <ColumnConfig Data="setting" PoZmianieUstawien="SettingsZmiana" />
     }
 
     @code {
