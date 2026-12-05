@@ -2,7 +2,7 @@
 <GridLayoutSettings @bind-Settings="Settings"/>
  
 <GridGenerator Settings="Settings" @bind-Wybrana="AktualnieWybrana"/>
-
+<GridItemSettings Current="AktualnieWybrana"/>
 @if(AktualnieWybrana is not null)
 {
     <h1>@AktualnieWybrana.Content</h1>

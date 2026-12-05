@@ -4,8 +4,9 @@
 <p>Container settings:</p>
 <div class="container zmienne">
 
-@*Fot those inputs I do not need to inform that value has changed, because they are not inside other component*@
 <span>width</span>
+@*Fot those inputs I do not need to inform that value has changed, because they are not inside other component
+                                                                    to inform parent use :after *@
 <input type="range" min="100" max="1000" step="1" @bind="@containerWidth" @bind:event="oninput"  />
 <span>@containerWidth</span>
 <span>height</span>

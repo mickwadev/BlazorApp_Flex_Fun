@@ -1,0 +1,71 @@
+﻿@implements IDisposable
+
+<button style="width:100px;"
+        @onpointerdown="OnStartHold"
+        @onpointerleave="CancelHold"
+        @onpointerup="CancelHold"
+        @onpointercancel="CancelHold">@Text</button>
+@code {
+
+    CancellationTokenSource? cts;
+    private bool Pressed = false;
+    int seconds = 0;
+
+    string Text => Pressed ? $"{clocks[(seconds/2)%clocks.Length]} {seconds}" : "Hold me 😆";
+    private async Task OnStartHold()
+    {
+        CancelHold();
+        Pressed = true;
+        cts = new CancellationTokenSource();
+
+        var token = cts.Token;
+        try
+        {
+            using var timer = new PeriodicTimer(TimeSpan.FromSeconds(0.1));
+            while (await timer.WaitForNextTickAsync(token))
+            {
+                HoldAction();
+                StateHasChanged();
+            }
+        }catch(OperationCanceledException ex)
+        {
+
+        }
+    }
+
+    private void HoldAction()
+    {
+        seconds++;
+    }
+
+    private void CancelHold()
+    {
+        if(cts is not null)
+        {
+            cts.Cancel();
+            cts.Dispose();
+            cts = null;
+            seconds = 0;
+            Pressed = false;
+        }
+    }
+
+    public void Dispose()
+    {
+        CancelHold();
+    }
+
+    string[] clocks2 =
+[
+    "🕛", "🕧", "🕐", "🕜", "🕑", "🕝",
+    "🕒", "🕞", "🕓", "🕟", "🕔", "🕠",
+    "🕕", "🕡", "🕖", "🕢", "🕗", "🕣",
+    "🕘", "🕤", "🕙", "🕥", "🕚", "🕦"
+];
+    string[] clocks = new string[]
+{
+    "🕛", "🕐", "🕑", "🕒", "🕓", "🕔",
+    "🕕", "🕖", "🕗", "🕘", "🕙", "🕚"
+};
+
+}
