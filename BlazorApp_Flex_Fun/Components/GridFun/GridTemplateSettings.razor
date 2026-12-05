@@ -4,12 +4,12 @@
                 że ma rodzica rodzica powiadomić.
             *@
 
-    <PlusMinus Info="@TemplateType.ToString()" @bind-Columns="Settings" @bind-Columns:after="() => SettingsChanged.InvokeAsync(Settings)" />
+    <PlusMinus Info="@TemplateType.ToString()" @bind-Columns="Settings" @bind-Columns:after="() => SettingsZmiana.InvokeAsync()" />
     @for (int i = 0; i < Settings.Count; i++)
     {
         // Tu trzeba zrobić ten tmp żeby nie przekazało 'i' przez referencję:
         var index = i;
-        <ColumnConfig @bind-Data="Settings[index]" @bind-Data:after="() => SettingsChanged.InvokeAsync(Settings)" />
+        <ColumnConfig @bind-Data="Settings[index]" @bind-Data:after="() => SettingsZmiana.InvokeAsync()" />
     }
 
     @code {
@@ -17,7 +17,7 @@
         public List<GridData> Settings { get; set; }
 
         [Parameter]
-        public EventCallback<List<GridData>> SettingsChanged { get; set; }
+        public EventCallback SettingsZmiana { get; set; }
 
         [Parameter]
         public DimensionType TemplateType { get; set; }

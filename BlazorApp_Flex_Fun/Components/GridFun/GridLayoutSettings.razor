@@ -27,8 +27,8 @@
     </div>
 </div>
 @* Tu oczywiście trzeba poinformować rodzica, że zmieniły się ustawienia: *@
-<GridTemplateSettings TemplateType="DimensionType.Column" @bind-Settings="Settings.Columns" @bind-Settings:after="() => PoZmianieSettingsow.InvokeAsync()" />
-<GridTemplateSettings TemplateType="DimensionType.Row" @bind-Settings="Settings.Rows" @bind-Settings:after="() => PoZmianieSettingsow.InvokeAsync()" />
+<GridTemplateSettings TemplateType="DimensionType.Column" Settings="Settings.Columns" SettingsZmiana="PoZmianieSettingsow" />
+<GridTemplateSettings TemplateType="DimensionType.Row" Settings="Settings.Rows" SettingsZmiana="PoZmianieSettingsow" />
 
 @code 
 {
