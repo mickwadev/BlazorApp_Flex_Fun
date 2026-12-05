@@ -20,13 +20,8 @@
     [Parameter]
     public EventCallback<GridItemData> WybranaChanged { get; set; }
 
-    List<GridItemData> dane;
-
-    protected override void OnParametersSet()
-    {
-        base.OnParametersSet();
-        dane = GetGridItems();
-    }
+    [Parameter]
+    public List<GridItemData> dane { get; set; }
 
 
    RenderFragment GenerujKomorki() 
