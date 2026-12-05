@@ -1,7 +1,7 @@
 ﻿@if(Current is not null)
 {
     <h3>GridItemSettings @Current.Content</h3>
-    <input type="text" @bind="Current.Content" @bind:event="oninput" @bind:after="() => CurrentChanged.InvokeAsync(Current)"/>
+    <input type="text" @bind="Current.Content" @bind:event="oninput" @bind:after="() => PoZmianieUstawienWybranej.InvokeAsync()" />
 }
 
 @code {
@@ -10,6 +10,6 @@
     public GridItemData? Current { get; set; }
 
     [Parameter]
-    public EventCallback<GridItemData> CurrentChanged { get; set; }
+    public EventCallback PoZmianieUstawienWybranej { get; set; }
 }
 f

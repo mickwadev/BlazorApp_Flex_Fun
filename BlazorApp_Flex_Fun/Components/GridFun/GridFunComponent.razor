@@ -1,8 +1,8 @@
 ﻿@rendermode InteractiveServer
-<GridLayoutSettings @bind-Settings="Settings"/>
+<GridLayoutSettings Settings="Settings" PoZmianieSettingsow="PoZmianieUstawienGrida"/>
  
 <GridGenerator Settings="Settings" @bind-Wybrana="AktualnieWybrana"/>
-<GridItemSettings Current="AktualnieWybrana"/>
+<GridItemSettings Current="AktualnieWybrana" PoZmianieUstawienWybranej="PoZmianieUstawienWybranej"/>
 @if(AktualnieWybrana is not null)
 {
     <h1>@AktualnieWybrana.Content</h1>
@@ -11,5 +11,15 @@
 {
     GridSettings Settings = new();
     GridItemData? AktualnieWybrana = null;
+
+    private void PoZmianieUstawienGrida()
+    {
+
+    }
+
+    private void PoZmianieUstawienWybranej()
+    {
+        
+    }
 }
  
