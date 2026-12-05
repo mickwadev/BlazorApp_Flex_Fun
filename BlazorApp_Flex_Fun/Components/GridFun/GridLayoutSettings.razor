@@ -1,11 +1,11 @@
-﻿<div style="display:block;">
-    <div style="display:flex;flex-direction:column">
+﻿<div>
+    <div style="display:grid;grid-template-columns:101px 42px 222px 111px">
 
-    <label>Grid width:</label>
-    <input type="checkbox" @bind="Settings.UseFixedWidth"/>
+    <label style="grid-column:1" >Grid width:</label>
+        <input style="grid-column:2" type="checkbox" @bind="Settings.UseFixedWidth" />
     @if(Settings.UseFixedWidth)
     {
-    <input step="1" min="10" max="900" type="range" 
+            <input style="grid-column:3" step="1" min="10" max="900" type="range"
         @bind="Settings.GridWidth" 
         @bind:event="oninput" 
         @* Uwaga! Wersje bez parametru też się kompiluje, ale będzie null >.< *@
@@ -15,15 +15,19 @@
         @* onchange wykonuje się kiedy puszczamy slider *@
         @* @onchange="() => SettingsChanged.InvokeAsync(Settings)" *@
         />
-        <span>@Settings.GridWidth</span>
+        <span style="grid-column:4">@Settings.GridWidth</span>
     }
        
-     <label>Grid height</label>
-        <input type="range" step="1" min="10" max="900"
+        <label style="grid-column:1">Grid height</label>
+        <input style="grid-column:2" type="checkbox" @bind="Settings.UseFixedHeight" />
+        @if(Settings.UseFixedHeight)
+        {
+        <input style="grid-column:3" type="range" step="1" min="10" max="900"
             @bind="Settings.GridHeight"
             @bind:event="oninput"
                @bind:after="() => PoZmianieSettingsow.InvokeAsync()" />
-    <span>@Settings.GridHeight</span>
+        <span style="grid-column:4">@Settings.GridHeight</span>
+        }
     </div>
 </div>
 @* Tu oczywiście trzeba poinformować rodzica, że zmieniły się ustawienia: *@
