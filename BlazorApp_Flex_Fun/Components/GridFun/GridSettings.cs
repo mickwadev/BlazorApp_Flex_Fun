@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Globalization;
+using System.Text;
 
 namespace BlazorApp_Flex_Fun.Components.GridFun;
 
@@ -47,7 +48,7 @@ public class GridSettings
     private string GetCssUnit(GridData d)
     {
         if (d.Unit == GridUnit.Auto) return "auto";
-        return $"{d.Value}{CssHelpers.DisplayUnit(d.Unit)}";
+        return $"{d.ToCssValue}{CssHelpers.DisplayUnit(d.Unit)}";
     }
 
     private string GetGaps() => (RowGap, ColumnGap) switch
@@ -63,10 +64,28 @@ public class GridSettings
 
 public class GridData
 {
-    public int Value { get; set; } = 42;
+    public double Value { get; set; } = 42;
     public GridUnit Unit { get; set; } = GridUnit.Px;
 
     public string DisplayUnit => Unit == GridUnit.Procent ? "%" : Unit.ToString().ToLower();
+
+    public string ToCssValue => Value.ToString( GetFormat, CultureInfo.InvariantCulture);
+
+    public double ToScrollStep => Unit switch 
+    { 
+        GridUnit.Fr  => 0.1, 
+        GridUnit.Px => 10,
+        GridUnit.Procent =>1,
+        _ => 0
+    };
+
+    private string GetFormat => Unit switch
+    {
+        GridUnit.Fr => "0.0",
+        GridUnit.Px => "0",
+        GridUnit.Procent => "0",
+        _ => "0.000"
+    };
 }
 
 // grid-template-rows i grid-template-columns mają takie same jednostki

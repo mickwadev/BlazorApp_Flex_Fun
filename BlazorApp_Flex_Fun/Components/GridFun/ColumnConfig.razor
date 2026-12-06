@@ -1,6 +1,9 @@
 ﻿<div>
-    <input style="width:55px;" type="text" @bind="Data.Value" @bind:event="oninput" @bind:after="() => PoZmianieUstawien.InvokeAsync(Data)" />
-    <select @bind="Data.Unit" @bind:after="() => PoZmianieUstawien.InvokeAsync(Data)">
+    <input style="width:55px;" type="text"
+           @onwheel="Kreciolek"
+    @bind="DataValue" @bind:event="oninput" @bind:after="() => PoZmianieUstawien.InvokeAsync()" />
+
+    <select @bind="Data.Unit" @bind:after="() => PoZmianieUstawien.InvokeAsync()">
     @foreach (var type in Enum.GetValues<GridUnit>())
     {
         <option value="@type"> @(CssHelpers.DisplayUnit(type))</option>
@@ -9,9 +12,36 @@
 </div>
 
 @code {
+
+    string DataValue
+    {
+        get
+        {
+            return Data.ToCssValue;    
+        }
+        set
+        {
+
+            bool s = double.TryParse(value,out double parsed);
+            if(s)
+            {
+                Data.Value = parsed;
+            }
+
+        }
+    }
+
     [Parameter, EditorRequired]
     public GridData Data { get; set; }
 
     [Parameter]
     public EventCallback PoZmianieUstawien { get; set; }
+
+    async Task Kreciolek(WheelEventArgs ev)
+    {
+        Data.Value += Math.Sign(ev.DeltaY) * Data.ToScrollStep;
+        await PoZmianieUstawien.InvokeAsync();
+    }
+
+    
 }
