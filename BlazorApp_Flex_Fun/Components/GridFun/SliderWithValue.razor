@@ -1,6 +1,9 @@
 ﻿    <div>
         <label style="display:inline-block; width:85px;" >@Opis:</label>
-        <input type="checkbox" @bind="CzyUzywac" />
+        @if(CzyUzywacChanged.HasDelegate)
+        {
+            <input type="checkbox" @bind="CzyUzywac" />
+        }
         @if (CzyUzywac)
         {
             <input  step="1" min="10" max="900" type="range"
@@ -29,7 +32,7 @@
 
 
     [Parameter]
-    public bool CzyUzywac { get; set; }
+    public bool CzyUzywac { get; set; } = true;
 
     [Parameter]
     public EventCallback<bool> CzyUzywacChanged { get; set; }
