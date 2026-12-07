@@ -1,0 +1,36 @@
+﻿    <div>
+        <label style="display:inline-block; width:85px;" >@Opis:</label>
+        <input type="checkbox" @bind="CzyUzywac" />
+        @if (CzyUzywac)
+        {
+            <input  step="1" min="10" max="900" type="range"
+            @bind="Wartosc" 
+            @bind:event="oninput" 
+
+            @* Uwaga! Wersje bez parametru też się kompiluje, ale będzie null (jeśli to jakiś obiekt) >.<
+            bind:after wykonuję przy każdej zmianie slidera *@
+            @bind:after="() => WartoscChanged.InvokeAsync(Wartosc)"
+
+            @* onchange wykonuje się kiedy puszczamy slider  @onchange="() => SettingsChanged.InvokeAsync(Settings)" *@
+            />
+            <span>@Wartosc</span>
+        } 
+    </div>
+
+
+@code {
+
+    [Parameter,EditorRequired]
+    public string Opis { get; set; }
+    [Parameter]
+    public int Wartosc { get; set; }
+    [Parameter]
+    public EventCallback<int> WartoscChanged { get; set; }
+
+
+    [Parameter]
+    public bool CzyUzywac { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> CzyUzywacChanged { get; set; }
+}

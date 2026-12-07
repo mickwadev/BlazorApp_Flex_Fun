@@ -1,34 +1,11 @@
 ﻿<div>
-    <div style="display:grid;grid-template-columns:101px 42px 222px 111px">
 
-    <label style="grid-column:1" >Grid width:</label>
-        <input style="grid-column:2" type="checkbox" @bind="Settings.UseFixedWidth" />
-    @if(Settings.UseFixedWidth)
-    {
-            <input style="grid-column:3" step="1" min="10" max="900" type="range"
-        @bind="Settings.GridWidth" 
-        @bind:event="oninput" 
-        @* Uwaga! Wersje bez parametru też się kompiluje, ale będzie null >.< *@
-        @* bind:after wykonuję przy każdej zmianie slidera *@
-        @bind:after="() => PoZmianieSettingsow.InvokeAsync()"
+    <SliderWithValue @bind-Wartosc="Settings.GridWidth" @bind-CzyUzywac="Settings.UseFixedWidth"
+                     @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Grid width"  />
+    <SliderWithValue @bind-Wartosc="Settings.GridHeight" @bind-CzyUzywac="Settings.UseFixedHeight"
+                     @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Grid height" />
 
-        @* onchange wykonuje się kiedy puszczamy slider *@
-        @* @onchange="() => SettingsChanged.InvokeAsync(Settings)" *@
-        />
-        <span style="grid-column:4">@Settings.GridWidth</span>
-    }
-       
-        <label style="grid-column:1">Grid height</label>
-        <input style="grid-column:2" type="checkbox" @bind="Settings.UseFixedHeight" />
-        @if(Settings.UseFixedHeight)
-        {
-        <input style="grid-column:3" type="range" step="1" min="10" max="900"
-            @bind="Settings.GridHeight"
-            @bind:event="oninput"
-               @bind:after="() => PoZmianieSettingsow.InvokeAsync()" />
-        <span style="grid-column:4">@Settings.GridHeight</span>
-        }
-    </div>
+    
 </div>
 @* Tu oczywiście trzeba poinformować rodzica, że zmieniły się ustawienia: *@
 <GridTemplateSettings TemplateType="DimensionType.Column" Settings="Settings.Columns" SettingsZmiana="PoZmianieSettingsow" />
@@ -51,4 +28,6 @@
         base.OnParametersSet();
 
     }
+     
+    void cc2() { }
 }
