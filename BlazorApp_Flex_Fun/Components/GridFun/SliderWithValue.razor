@@ -1,12 +1,17 @@
-﻿    <div>
-        <label style="display:inline-block; width:85px;" >@Opis:</label>
+﻿    <div style="height:42px">
+        <label style="display:inline-block; width:85px;vertical-align:@align;" >@Opis:</label>
         @if(CzyUzywacChanged.HasDelegate)
         {
-            <input type="checkbox" @bind="CzyUzywac" />
+        <input style="width:@(checkboxSize)px;vertical-align:@align;" type="checkbox" @bind="CzyUzywac" />
         }
-        @if (CzyUzywac)
+        else
+        {
+        <span style="display:inline-block;width:@(checkboxSize)px;vertical-align:@align;" />
+        }
+    @if (CzyUzywac)
         {
             <input  step="1" min="10" max="900" type="range"
+               style="vertical-align:@align"
             @bind="Wartosc" 
             @bind:event="oninput" 
 
@@ -23,6 +28,8 @@
 
 @code {
 
+    private string align = "top";
+    private int checkboxSize = 24;
     [Parameter,EditorRequired]
     public string Opis { get; set; }
     [Parameter]
