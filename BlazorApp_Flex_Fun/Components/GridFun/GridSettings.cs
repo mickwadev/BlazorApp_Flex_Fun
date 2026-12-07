@@ -35,7 +35,14 @@ public class GridSettings
         StringBuilder sb = new StringBuilder();
         sb.Append("border: 2px solid #fbee00;");
         sb.Append("display: grid;");
-        sb.Append($"width:{GridWidth}px; height:{GridHeight}px;");
+        if (UseFixedWidth)
+        {
+            sb.Append($"width:{GridWidth}px;");
+        }
+        if(UseFixedHeight)
+        {
+            sb.Append($"height:{GridHeight}px;");
+        }
         sb.Append($"grid-template-columns: {GetGridTemplateColumns()};");
         sb.Append($"grid-template-rows: {GetGridTemplateRows()};");
         if(RowGap > 0 || ColumnGap >0 )  sb.Append(GetGaps());

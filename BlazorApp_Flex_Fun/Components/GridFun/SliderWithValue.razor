@@ -1,8 +1,9 @@
-﻿    <div style="height:42px">
+﻿    <div style="height:32px">
         <label style="display:inline-block; width:85px;vertical-align:@align;" >@Opis:</label>
         @if(CzyUzywacChanged.HasDelegate)
         {
-        <input style="width:@(checkboxSize)px;vertical-align:@align;" type="checkbox" @bind="CzyUzywac" />
+            <input style="width:@(checkboxSize)px;vertical-align:@align;" type="checkbox" @bind="CzyUzywac"
+              @bind:after="()=>CzyUzywacChanged.InvokeAsync(CzyUzywac)"/>
         }
         else
         {

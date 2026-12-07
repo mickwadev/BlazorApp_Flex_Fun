@@ -1,12 +1,18 @@
 ﻿<div>
 
-    <SliderWithValue @bind-Wartosc="Settings.GridWidth" @bind-CzyUzywac="Settings.UseFixedWidth"
-                     @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Grid width"  />
-    <SliderWithValue @bind-Wartosc="Settings.GridHeight" @bind-CzyUzywac="Settings.UseFixedHeight"
-                     @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Grid height" />
+    <SliderWithValue @bind-Wartosc="Settings.GridWidth" 
+                     @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync"
+                     @bind-CzyUzywac="Settings.UseFixedWidth"
+                     @bind-CzyUzywac:after="PoZmianieSettingsow.InvokeAsync"
+                     Opis="Grid width"  />
+    <SliderWithValue @bind-Wartosc="Settings.GridHeight" 
+                     @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" 
+                     @bind-CzyUzywac="Settings.UseFixedHeight"
+                     @bind-CzyUzywac:after="PoZmianieSettingsow.InvokeAsync"
+                     Opis="Grid height" />
     <SliderWithValue @bind-Wartosc="Settings.ColumnGap" 
                      @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Column gap"  />
-    <SliderWithValue @bind-Wartosc="Settings.GridHeight"
+    <SliderWithValue @bind-Wartosc="Settings.RowGap"
                      @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Row gap" />
 
     
@@ -30,8 +36,5 @@
             Console.WriteLine("Settings null 🤔🤔🤔");
         }
         base.OnParametersSet();
-
     }
-     
-    void cc2() { }
 }
