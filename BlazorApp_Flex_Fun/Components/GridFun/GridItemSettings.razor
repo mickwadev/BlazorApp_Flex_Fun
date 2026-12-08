@@ -2,6 +2,8 @@
 {
     <h3>GridItemSettings @Current.Content</h3>
     <input type="text" @bind="Current.Content" @bind:event="oninput" @bind:after="() => PoZmianieUstawienWybranej.InvokeAsync()" />
+    <FlexPropertyComponent OptionalName="align-self" @bind-Wlasciwosc="Current.AlignSelf" @bind-Wlasciwosc:after="PoZmianieUstawienWybranej.InvokeAsync"/>
+    <FlexPropertyComponent OptionalName="justify-self" @bind-Wlasciwosc="Current.JustifySelf" @bind-Wlasciwosc:after="PoZmianieUstawienWybranej.InvokeAsync"/>
 }
 
 @code {

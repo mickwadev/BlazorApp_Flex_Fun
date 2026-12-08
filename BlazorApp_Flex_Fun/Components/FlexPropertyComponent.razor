@@ -19,7 +19,10 @@
 
 @code
     {
-    private string ParamTypeName => FH.EnumToCss(typeof(T).Name);
+    private string ParamTypeName => OptionalName ?? FH.EnumToCss(typeof(T).Name);
+
+    [Parameter]
+    public string? OptionalName { get; set; }
 
     [Parameter]
     public T Wlasciwosc { get; set; }

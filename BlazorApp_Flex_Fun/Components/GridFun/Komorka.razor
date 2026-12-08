@@ -1,4 +1,4 @@
-﻿<div class="komorka" @onclick="() => OnItemSelected.InvokeAsync(Data)">
+﻿<div style="@(Data.ToCss())" class="komorka" @onclick="() => OnItemSelected.InvokeAsync(Data)">
      @(Data.Content)
 </div>
 
