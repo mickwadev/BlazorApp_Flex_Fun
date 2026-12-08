@@ -16,7 +16,14 @@
                      @bind-Wartosc:after="()=> {PoZmianieSettingsow.InvokeAsync();}" Opis="Row gap" />
 
 
-<GridAutoFlow Settings="Settings" PoZmianieSettingsow="PoZmianieSettingsow"  />
+<GridAutoFlow Settings="Settings" PoZmianieSettingsow="PoZmianieSettingsow"/>
+<FlexPropertyComponent OptionalName="justify-content" 
+    @bind-Wlasciwosc="Settings.JustifyContent" 
+    @bind-Wlasciwosc:after="PoZmianieSettingsow.InvokeAsync" />
+<FlexPropertyComponent OptionalName="align-content" 
+    @bind-Wlasciwosc="Settings.AlignContent" 
+    @bind-Wlasciwosc:after="PoZmianieSettingsow.InvokeAsync" />
+
     
 </div>
 @* Tu oczywiście trzeba poinformować rodzica, że zmieniły się ustawienia: *@

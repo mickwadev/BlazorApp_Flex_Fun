@@ -13,6 +13,9 @@ public class GridSettings
 
     public DimensionType GridAutoFlow { get; set; } = DimensionType.Row;
 
+    public JustifyContent JustifyContent { get; set; }
+    public AlignContent AlignContent { get; set; }
+
     public int ColumnGap { get; set; } = 0;
     public int RowGap { get; set; } = 0;
 
@@ -52,6 +55,8 @@ public class GridSettings
             sb.Append($"grid-template-rows: {GetGridTemplateRows()};");
         }
         sb.Append($"grid-auto-flow:{FlexHelpers.EnumToCss(GridAutoFlow)};");
+        sb.Append($"justify-content: {FlexHelpers.EnumToCss(JustifyContent)};");
+        sb.Append($"align-content: {FlexHelpers.EnumToCss(AlignContent)};");
         if(RowGap > 0 || ColumnGap >0 )  sb.Append(GetGaps());
         return sb.ToString();
     }
