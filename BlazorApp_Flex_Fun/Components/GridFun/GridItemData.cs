@@ -11,6 +11,8 @@ public class GridItemData
 
     public SelfAlignment AlignSelf { get; set; } = SelfAlignment.Auto;
 
+    public int FontSize { get; set; } = 16;
+
     public string ToCss()
     {
         StringBuilder sb = new StringBuilder();
@@ -24,6 +26,8 @@ public class GridItemData
             {
                 sb.Append($"justify-self: {FlexHelpers.EnumToCss(JustifySelf)};");
             }
+
+            sb.Append($"font-size: {FontSize}px");
             return sb.ToString();
         }
     }

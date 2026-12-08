@@ -7,6 +7,7 @@
         <input type="text" @bind="Current.Content" @bind:event="oninput" @bind:after="() => PoZmianieUstawienWybranej.InvokeAsync()" />
         </div>
         <div>
+        <SliderWithValue Min="10" Max="45" @bind-Wartosc="Current.FontSize" Opis="font-size" @bind-Wartosc:after="PoZmianieUstawienWybranej.InvokeAsync" />
         <FlexPropertyComponent OptionalName="align-self" @bind-Wlasciwosc="Current.AlignSelf" @bind-Wlasciwosc:after="PoZmianieUstawienWybranej.InvokeAsync"/>
         <FlexPropertyComponent OptionalName="justify-self" @bind-Wlasciwosc="Current.JustifySelf" @bind-Wlasciwosc:after="PoZmianieUstawienWybranej.InvokeAsync"/>
         </div>

@@ -73,6 +73,7 @@ public enum SelfAlignment
     FlexEnd = 9,
  //   SelfEnd = 10,
 
+    // z tym baseline żeby to działało to np piwerszy musi mieć baseline i jakiś środkowy i tylko te z baseline biorą w tym udział >.<
     Baseline = 11, // do linii bazowej pierwszego elementu
     FirstBaseline = 12, // to samo co baseline
     LastBaseline = 13 // wyrównanie do ostatniej linii tekstu
