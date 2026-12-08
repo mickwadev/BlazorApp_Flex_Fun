@@ -37,7 +37,11 @@ public static class FlexHelpers
             char c = enu[i];
             sb.Append($"{(char.IsUpper(c)?"-":"")}{char.ToLower(c)}");
         }
-        return sb.ToString();
+        var str = sb.ToString();
+        // for "first baseline" and "last baseline"
+        str = str.Replace("first-", "first ");
+        str = str.Replace("last-", "last ");
+        return str;
     }
 
     public static MarkupString StyleFromValues(StyleValues sv)
