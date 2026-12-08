@@ -4,7 +4,7 @@
                      @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync"
                      @bind-CzyUzywac="Settings.UseFixedWidth"
                      @bind-CzyUzywac:after="PoZmianieSettingsow.InvokeAsync"
-                     Opis="Grid width" Min="20" Max="600" />
+                     Opis="Grid width" Min="20" Max="1000" />
     <SliderWithValue @bind-Wartosc="Settings.GridHeight" 
                      @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" 
                      @bind-CzyUzywac="Settings.UseFixedHeight"
@@ -17,12 +17,20 @@
 
 
 <GridAutoFlow Settings="Settings" PoZmianieSettingsow="PoZmianieSettingsow"/>
+<div class="ustawionka">
 <FlexPropertyComponent OptionalName="justify-content" 
     @bind-Wlasciwosc="Settings.JustifyContent" 
     @bind-Wlasciwosc:after="PoZmianieSettingsow.InvokeAsync" />
 <FlexPropertyComponent OptionalName="align-content" 
     @bind-Wlasciwosc="Settings.AlignContent" 
     @bind-Wlasciwosc:after="PoZmianieSettingsow.InvokeAsync" />
+ <FlexPropertyComponent OptionalName="justify-items" 
+    @bind-Wlasciwosc="Settings.JustifyItems" 
+    @bind-Wlasciwosc:after="PoZmianieSettingsow.InvokeAsync" />
+<FlexPropertyComponent OptionalName="align-items" 
+    @bind-Wlasciwosc="Settings.AlignItems" 
+    @bind-Wlasciwosc:after="PoZmianieSettingsow.InvokeAsync" />
+</div>
 
     
 </div>
