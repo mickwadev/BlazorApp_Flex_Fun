@@ -1,0 +1,7 @@
+/* CSS for GridItemSettings component */
+.glowna-ramka {
+    border: 2px solid #00ffff;
+    border-radius: 7px;
+    margin: 7px;
+    padding: 7px;
+}
