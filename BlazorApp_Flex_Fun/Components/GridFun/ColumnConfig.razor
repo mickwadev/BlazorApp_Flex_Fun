@@ -1,4 +1,5 @@
-﻿<div>
+﻿@using System.Globalization
+<div>
     <input style="width:55px;" type="text"
            @onwheel="Kreciolek"
     @bind="DataValue" @bind:event="oninput" @bind:after="() => PoZmianieUstawien.InvokeAsync()" />
@@ -17,17 +18,16 @@
     {
         get
         {
-            return Data.ToCssValue;    
+            return field ?? Data.ToCssValue;    
         }
         set
         {
-
-            bool s = double.TryParse(value,out double parsed);
+            field = value;
+            bool s = double.TryParse(value, System.Globalization.NumberStyles.Any, CultureInfo.InvariantCulture ,out double parsed);
             if(s)
             {
                 Data.Value = parsed;
             }
-
         }
     }
 
@@ -39,6 +39,8 @@
 
     async Task Kreciolek(WheelEventArgs ev)
     {
+        // Tu jest jakiś przypał z tym kręciołkiem, to naprawia
+        DataValue = null;
         Data.Value += Math.Sign(ev.DeltaY) * Data.ToScrollStep;
         await PoZmianieUstawien.InvokeAsync();
     }
