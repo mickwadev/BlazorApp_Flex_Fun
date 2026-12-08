@@ -43,8 +43,14 @@ public class GridSettings
         {
             sb.Append($"height:{GridHeight}px;");
         }
-        sb.Append($"grid-template-columns: {GetGridTemplateColumns()};");
-        sb.Append($"grid-template-rows: {GetGridTemplateRows()};");
+        if(Columns.Count > 0)
+        {
+            sb.Append($"grid-template-columns: {GetGridTemplateColumns()};");
+        }
+        if(Rows.Count > 0)
+        { 
+            sb.Append($"grid-template-rows: {GetGridTemplateRows()};");
+        }
         sb.Append($"grid-auto-flow:{FlexHelpers.EnumToCss(GridAutoFlow)};");
         if(RowGap > 0 || ColumnGap >0 )  sb.Append(GetGaps());
         return sb.ToString();
