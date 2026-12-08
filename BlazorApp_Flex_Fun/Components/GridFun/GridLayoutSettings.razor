@@ -4,17 +4,19 @@
                      @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync"
                      @bind-CzyUzywac="Settings.UseFixedWidth"
                      @bind-CzyUzywac:after="PoZmianieSettingsow.InvokeAsync"
-                     Opis="Grid width"  />
+                     Opis="Grid width" Min="20" Max="500" />
     <SliderWithValue @bind-Wartosc="Settings.GridHeight" 
                      @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" 
                      @bind-CzyUzywac="Settings.UseFixedHeight"
                      @bind-CzyUzywac:after="PoZmianieSettingsow.InvokeAsync"
-                     Opis="Grid height" />
+                     Opis="Grid height" Min="20" Max="500" />
     <SliderWithValue @bind-Wartosc="Settings.ColumnGap" 
                      @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Column gap"  />
     <SliderWithValue @bind-Wartosc="Settings.RowGap"
-                     @bind-Wartosc:after="PoZmianieSettingsow.InvokeAsync" Opis="Row gap" />
+                     @bind-Wartosc:after="()=> {PoZmianieSettingsow.InvokeAsync();}" Opis="Row gap" />
 
+
+<GridAutoFlow Settings="Settings" PoZmianieSettingsow="PoZmianieSettingsow"  />
     
 </div>
 @* Tu oczywiście trzeba poinformować rodzica, że zmieniły się ustawienia: *@

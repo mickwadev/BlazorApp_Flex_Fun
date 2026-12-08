@@ -1,0 +1,18 @@
+﻿<InputRadioGroup @bind-Value="Settings.GridAutoFlow" @bind-Value:after="PoZmianieSettingsow.InvokeAsync">
+    <div>
+        @foreach (var v in Enum.GetValues<DimensionType>())
+        {
+            <label style="color:antiquewhite;">
+                <InputRadio Value="v" /> @FlexHelpers.EnumToCss(v)
+            </label>
+        }
+    </div>
+</InputRadioGroup>
+
+@code {
+    [Parameter, EditorRequired]
+    public GridSettings Settings { get; set; }
+
+    [Parameter]
+    public EventCallback PoZmianieSettingsow { get; set; }
+}

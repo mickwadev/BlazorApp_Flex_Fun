@@ -2,7 +2,7 @@
         <label style="display:inline-block; width:85px;vertical-align:@align;" >@Opis:</label>
         @if(CzyUzywacChanged.HasDelegate)
         {
-            <input style="width:@(checkboxSize)px;vertical-align:@align;" type="checkbox" @bind="CzyUzywac"
+             <input type ="checkbox" @bind ="CzyUzywac" style="width:@(checkboxSize)px;vertical-align:@align;"
               @bind:after="()=>CzyUzywacChanged.InvokeAsync(CzyUzywac)"/>
         }
         else
@@ -11,7 +11,7 @@
         }
     @if (CzyUzywac)
         {
-            <input  step="1" min="10" max="900" type="range"
+            <input  step="1" min="@Min" max="@Max" type="range"
                style="vertical-align:@align"
             @bind="Wartosc" 
             @bind:event="oninput" 
@@ -35,6 +35,12 @@
     public string Opis { get; set; }
     [Parameter]
     public int Wartosc { get; set; }
+
+    [Parameter]
+    public int Min { get; set; } = 0;
+
+    [Parameter]
+    public int Max { get; set; } = 100;
     [Parameter]
     public EventCallback<int> WartoscChanged { get; set; }
 

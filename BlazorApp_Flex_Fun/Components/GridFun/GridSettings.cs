@@ -11,7 +11,7 @@ public class GridSettings
     public bool UseFixedHeight { get; set; } = true;
     public int GridHeight { get; set; } = 250;
 
-    DimensionType GridAutoFlow { get; set; } = DimensionType.Row;
+    public DimensionType GridAutoFlow { get; set; } = DimensionType.Row;
 
     public int ColumnGap { get; set; } = 0;
     public int RowGap { get; set; } = 0;
@@ -45,6 +45,7 @@ public class GridSettings
         }
         sb.Append($"grid-template-columns: {GetGridTemplateColumns()};");
         sb.Append($"grid-template-rows: {GetGridTemplateRows()};");
+        sb.Append($"grid-auto-flow:{FlexHelpers.EnumToCss(GridAutoFlow)};");
         if(RowGap > 0 || ColumnGap >0 )  sb.Append(GetGaps());
         return sb.ToString();
     }
