@@ -7,20 +7,20 @@ public class GridItemData
     public required int Id { get; set; }
     public required string Content { get; set; }
 
-    public Self JustifySelf { get; set; } = Self.Initial;
+    public SelfAlignment JustifySelf { get; set; } = SelfAlignment.Initial;
 
-    public Self AlignSelf { get; set; } = Self.Initial;
+    public SelfAlignment AlignSelf { get; set; } = SelfAlignment.Initial;
 
     public string ToCss()
     {
         StringBuilder sb = new StringBuilder();
         {
-            if(AlignSelf != Self.Initial)
+            if(AlignSelf != SelfAlignment.Initial)
             {
                 sb.Append($"align-self: { FlexHelpers.EnumToCss(AlignSelf)};");
             }
 
-            if(JustifySelf != Self.Initial)
+            if(JustifySelf != SelfAlignment.Initial)
             {
                 sb.Append($"justify-self: {FlexHelpers.EnumToCss(JustifySelf)}");
             }

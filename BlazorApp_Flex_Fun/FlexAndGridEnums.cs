@@ -34,10 +34,10 @@ public enum AlignContent
 // Jak układają się element w cross axis?
 public enum AlignItems
 { 
-    Stretch=1,
-    Center =2,
-    FlexStart=3,
-    FlexEnd=4
+    Stretch = 1,
+    Center = 2,
+    FlexStart = 3,
+    FlexEnd = 4
 }
 
 public enum FlexWrap
@@ -47,39 +47,49 @@ public enum FlexWrap
     WrapReverse = 2
 }
 
-// Ja element układa się w danym rzędzie?
-public enum AlignSelf
-{
-    Auto = 0,
-    FlexStart = 1,
-    FlexEnd=2,
-    Stretch = 3,
-    Center = 4,
-    Baseline = 5
-}
+// Jak element układa się w danym rzędzie w cross axis?
+// Takie same wartości w Grid oraz Flex
 
-// justify-self and align-self have same values.
 // this describes how item is located in its area.
-// justify - main axis
-// align - cross axis
-public enum Self
+// justify-self ← main axis
+// align-selt ← cross axis
+public enum SelfAlignment
 {
-    Initial = 1, // resets its value
-    Auto = 2,
-    Stretch = 3,
-    Start = 4,
-    Center = 5,
-    End = 6,
-    SelfStart = 7,
-    SelfEnd = 8
+    // Left i Right ← ale to można olać.
+    Auto = 0,       // domyślna wartość, element bierze wartość rodzica z align-items. Auto oznacza spójrz na rodzica, i zrób to co on.
+    Normal=1,       // ignoruje ustawienie rodzica, bierze jakieś ustawienie z przegląraki
+    Initial = 2,
+    Center = 3,
+    Stretch = 4,
 
+    // start i self-start działają identyczie póki nie zmieni się kierunku języka
+    // start i flex-start działają inaczej w zależności od flex-wrap: wrap-reverse
+    Start = 5,      // kierunek pisania i czytania rodzica (direction)
+    FlexStart = 6,  // kierunek osi kontenera (flex-direction)
+   // SelfStart = 7,  // kierunek pisania i czytania samego siebie
+    
+    // to samo co ze startem ale odwrotnie
+    End = 8,
+    FlexEnd = 9,
+ //   SelfEnd = 10,
+
+    Baseline = 11, // do linii bazowej pierwszego elementu
+    FirstBaseline = 12, // to samo co baseline
+    LastBaseline = 13 // wyrównanie do ostatniej linii tekstu
     // there are more options with baseline ,initial revert and some more, but ignore for now.
 }
 
+ 
+
 public enum JustifyItems
 {
-    Stretch = 0,
-    Start = 1,
-    Center =2,
-    End =3,
+    Normal = 0,
+    Stretch = 1,
+    Start = 2,
+    FlexStart =3,
+    SelfStart = 4,
+    Center =5,
+    End =6,
+    FlexEnd=7, 
+    SelfEnd=8,
 }
