@@ -67,7 +67,7 @@
 
     <span>self-align:</span>
     <InputRadioGroup @bind-Value="Opcje.Style.AlignSelf" @bind-Value:after="async () => await OpcjeChanged.InvokeAsync(Opcje)">
-        @foreach(var align in Enum.GetValues<SelfAlignment>())
+        @foreach(var align in Enum.GetValues<FlexAlignSelf>())
         {
             <label>
                 <InputRadio Value="align"/>

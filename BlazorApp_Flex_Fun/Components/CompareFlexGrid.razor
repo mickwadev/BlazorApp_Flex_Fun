@@ -1,0 +1,83 @@
+﻿@*
+    No to przypominajka z tabeli ^_^
+    <th> oraz <thead> służą do nagłówka tabeli (table header)
+    <th>    ← pojedyńcza komórka w nagłówku tabeli, występuje wiele razy
+    <thead> ← kontener, występuje raz na całą tabelę
+*@
+<div id="kolorowa-ramka">
+<table class="tabelka" style="height:1px; width:100%;">
+    <thead>
+        <tr>
+            <td></td>
+            <th>Flex</th>
+            <th>Grid</th>
+            <th>Skąd różnice?</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <th>justify-content</th>
+                @(GetValuesEnum<FlexJustifyContent>())
+                @(GetValuesEnum<GridJustifyContent>())
+                @(JustifyContentDiffs())
+        </tr>
+        <tr>
+            <th>align-content</th>
+                @(GetValuesEnum<FlexAlignContent>())
+                @(GetValuesEnum<GridAlignContent>())
+            <td></td>
+        </tr>
+        <tr>
+            <th>justify-items</th>
+            <td>--</td>
+                @(GetValuesEnum<GridJustifyItems>())
+            <td></td>
+        </tr>
+        <tr>
+            <th>align-items</th>
+            @(GetValuesEnum<FlexAlignItems>())
+            @(GetValuesEnum<GridAlignItems>())
+            
+            <td></td>
+        </tr>
+        <tr>
+            <th>align-self</th>
+            @(GetValuesEnum<FlexAlignSelf>())
+            @(GetValuesEnum<GridAlignSelf>())
+            <td></td>
+        </tr>
+        <tr>
+            <th>justify-self</th>
+            <td>--</td>
+            @(GetValuesEnum<GridJustifySelf>())
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+</div>
+@code {
+    RenderFragment GetValuesEnum<T>()where T: struct, Enum
+    {
+        return @<td style="height:100%">
+            <div style="display:flex;flex-direction:column;align-items:start;justify-content:start;height:100%;">
+            @foreach(var v in Enum.GetNames<T>())
+            {
+                <span>@FlexHelpers.EnumToCss(v)</span>
+            }
+            </div>
+        </td>;
+    }
+
+    RenderFragment JustifyContentDiffs()
+    {
+        return@<text>
+        <td style="height:100%">
+            <div class="difference" style="height:100%; display:flex;flex-direction:column;align-items:start;align-content:start;">
+                <span>Flex ma direction, grid nie, dlatego grid nie ma flex-start ani flex-end</span>
+                <span>Flex ma grow shrink dlatego nie ma stretch a grid ma</span>
+            </div>
+        </td>
+        </text>;
+    }
+}

@@ -67,10 +67,10 @@
     List<OpcjeRamki> initialFrames = CreateInitialFrames();
 
     FlexDirection flexDirection = FlexDirection.Row;
-    FlexWrap flexWrap = FlexWrap.Wrap;
-    JustifyContent justifyContent = JustifyContent.FlexStart;
-    AlignContent alignContent = AlignContent.FlexStart;
-    AlignItems alignItems = AlignItems.FlexStart;
+    FlexWrap flexWrap = FlexWrap.Nowrap;
+    FlexJustifyContent justifyContent = FlexJustifyContent.Normal;
+    FlexAlignContent alignContent = FlexAlignContent.Normal;
+    FlexAlignItems alignItems = FlexAlignItems.Normal;
 
     string GenerateStyle()
     {
@@ -83,8 +83,8 @@
     {
         flexDirection = FlexDirection.Row;
         flexWrap = FlexWrap.Wrap;
-        justifyContent = JustifyContent.FlexStart;
-        alignContent = AlignContent.FlexStart;
+        justifyContent = FlexJustifyContent.FlexStart;
+        alignContent = FlexAlignContent.FlexStart;
     }
 
     private void WybranaRamka(OpcjeRamki wybrana)

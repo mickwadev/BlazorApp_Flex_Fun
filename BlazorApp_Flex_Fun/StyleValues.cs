@@ -2,7 +2,7 @@
 
 public class StyleValues
 {
-    public SelfAlignment AlignSelf { get; set; }
+    public FlexAlignSelf AlignSelf { get; set; }
 
     public bool UseFixedWidth { get; set; } = false;
     public int Width { get; set; } = 100;// Random.Shared.Next(30,100);

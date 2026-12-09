@@ -8,9 +8,9 @@ namespace BlazorApp_Flex_Fun;
 public static class FlexHelpers
 {
     public static string GetStyle(FlexDirection direction, 
-        JustifyContent justifyContent,
-        AlignContent alignContent,
-        AlignItems alignItems,
+        FlexJustifyContent justifyContent,
+        FlexAlignContent alignContent,
+        FlexAlignItems alignItems,
         FlexWrap flexWrap,
         int gap, int rowGap)
     {

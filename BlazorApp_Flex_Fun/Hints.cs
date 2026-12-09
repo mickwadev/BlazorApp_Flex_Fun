@@ -5,11 +5,12 @@ public static class Hints
     public static List<string> GetHints(string h) =>  HintsDict.ContainsKey(h)? HintsDict[h] : new() {  };
 
     private static Dictionary<string,List<string>> HintsDict = new() {
-        ["justify-content"] = new() {
+        ["flex-justify-content"] = new() {
             "Controls how elements behave in each single row",
-            "To see a difrence, there must be free space. So size of elements must be smaller than container size, and sum of flex-grow of children < 1 (in row)"},
+            "To see a difrence, there must be free space. So size of elements must be smaller than container size, and sum of flex-grow of children < 1 (in row)",
+            "What is the difference between start and flex-start? There is difference when changing direction. flex-start trzyma się początku main axis a start zawszse lewej strony" },
 
-        ["align-items"] = new() {
+        ["flex-align-items"] = new() {
             "Controls how elements behave in each <strong>single row </strong> in cross axis",
             "If each element in row has same size, it won't have influence",
             "Bahaves in different way if there is 'wrap' or 'no-wrap'.",
@@ -18,7 +19,7 @@ public static class Hints
             "Under the hood, align-items is just align-self for each item"
         },
 
-        ["align-content"] = new()
+        ["flex-align-content"] = new()
         { 
             "When 'no-wrap' is selected it does nothing",
             "When 'wrap' is selected, controls how all rows are alligned in cross axis",

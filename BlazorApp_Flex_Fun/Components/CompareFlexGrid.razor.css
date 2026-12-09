@@ -1,0 +1,47 @@
+
+.tabelka
+{
+    /* łączy komórki w jedną całość*/
+    border-collapse: collapse;
+}
+th,td
+{
+    border: 1px solid #0094ff;
+    padding: 7px;
+}
+
+.difference span::before {
+    content: "💦";
+}
+
+th
+{
+    color: #BBB;
+}
+
+td
+{
+    color:aliceblue;
+    text-align:center;
+    vertical-align:middle;
+}
+
+
+
+thead td:first-child
+{
+    /* tak chowam część ramki w lewym górnym rogu */
+    border-top: none;
+    border-left:none;
+}
+
+#kolorowa-ramka
+{
+    margin:12px;
+    padding:4px;
+    display:inline-block;
+    border-top: 6px solid #4cff00;
+    border-bottom: 6px solid #ffd800;
+    border-left: 6px solid #0094ff;
+    border-right: 6px solid #ff0000;
+}

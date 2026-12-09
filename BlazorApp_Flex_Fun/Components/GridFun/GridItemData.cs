@@ -7,9 +7,9 @@ public class GridItemData
     public required int Id { get; set; }
     public required string Content { get; set; }
 
-    public SelfAlignment JustifySelf { get; set; } = SelfAlignment.Auto;
+    public GridJustifySelf JustifySelf { get; set; } = GridJustifySelf.Auto;
 
-    public SelfAlignment AlignSelf { get; set; } = SelfAlignment.Auto;
+    public GridAlignSelf AlignSelf { get; set; } = GridAlignSelf.Auto;
 
     public int FontSize { get; set; } = 16;
 
@@ -17,12 +17,12 @@ public class GridItemData
     {
         StringBuilder sb = new StringBuilder();
         {
-            if(AlignSelf != SelfAlignment.Auto)
+            if(AlignSelf != GridAlignSelf.Auto)
             {
                 sb.Append($"align-self: { FlexHelpers.EnumToCss(AlignSelf)};");
             }
 
-            if(JustifySelf != SelfAlignment.Auto)
+            if(JustifySelf != GridJustifySelf.Auto)
             {
                 sb.Append($"justify-self: {FlexHelpers.EnumToCss(JustifySelf)};");
             }

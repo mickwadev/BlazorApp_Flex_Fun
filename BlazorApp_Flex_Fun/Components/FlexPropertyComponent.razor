@@ -19,7 +19,7 @@
 
 @code
     {
-    private string ParamTypeName => OptionalName ?? FH.EnumToCss(typeof(T).Name);
+    private string ParamTypeName => OptionalName ?? FH.EnumToCss(typeof(T).Name).Replace("grid-","").Replace("flex-","");
 
     [Parameter]
     public string? OptionalName { get; set; }

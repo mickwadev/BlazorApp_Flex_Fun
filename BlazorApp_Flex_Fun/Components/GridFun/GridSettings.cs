@@ -13,10 +13,10 @@ public class GridSettings
 
     public DimensionType GridAutoFlow { get; set; } = DimensionType.Row;
 
-    public JustifyContent JustifyContent { get; set; }
-    public AlignContent AlignContent { get; set; }
-    public AlignItems AlignItems { get; set; }
-    public JustifyItems JustifyItems { get; set; }
+    public GridJustifyContent JustifyContent { get; set; }
+    public GridAlignContent AlignContent { get; set; }
+    public GridAlignItems AlignItems { get; set; }
+    public GridJustifyItems JustifyItems { get; set; }
 
     public int ColumnGap { get; set; } = 0;
     public int RowGap { get; set; } = 0;
