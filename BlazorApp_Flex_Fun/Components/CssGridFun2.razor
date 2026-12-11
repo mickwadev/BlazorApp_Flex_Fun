@@ -1,20 +1,24 @@
-﻿<div class="kontrolki">
-    <input type="range" min="1" max="30" step="0.1" @bind="Szerokosc" @bind:event="oninput" />
-    <input type="range" min="1" max="30" step="0.1" @bind="Wysokosc" @bind:event="oninput" />
-    <textarea rows="4" cols="50" @bind="GridCss" @bind:event="oninput" style="background-color:#222;color:aliceblue;" ></textarea>
-    <div id="podpowiadajka">
+﻿@using System.Globalization
+<div class="kontrolki">
+    <div style="display:inline-block;">
+        <input type="range" min="1" max="60" step="0.1" @bind="Szerokosc" @bind:event="oninput" />
+        <input type="range" min="1" max="40" step="0.1" @bind="Wysokosc" @bind:event="oninput" />
+        <textarea rows="7" cols="70" @bind="GridCss" @bind:event="oninput" style="background-color:#222;color:aliceblue;" ></textarea>
+    </div>
+    <div id="podpowiadajka" style="display:inline-block;padding-left:20px;">
         <div class="znak-zapytania">❔</div>
-        <div class="podpowiedzi" >:)</div>
+        <div class="podpowiedzi" >
+            @GenerujPodpowiedzi()
+        </div>
     </div>
 
 
 </div>
 <div class="rodzic" style="--szerokosc:@SzerokoscRem;--wysokosc:@WysokoscRem;">
     <div class="siatka" style="@GridCss">
-            @Zawartosc();
+            @Zawartosc()
     </div>
 </div>
-
 @code {
 
         string SzerokoscRem => Szerokosc + "rem";
@@ -23,16 +27,29 @@
 
         // Jesli nie ustawię wartości początkowej, to suwak ustawi się w połowie.
         // To zadziała teraz i ustawi na 2.5, przeglądarka sama to sobie sparsuje.
-        string Szerokosc="2.5";
-        string Wysokosc="2.5";
+        string Szerokosc="32.5";
+        string Wysokosc="19.5";
 
         RenderFragment Zawartosc()
         {
             return@<text>
             @for(int i=0;i<10;i++)
             {
-                    <span>🍌</span>
+                    <div style="border: 1px solid green;@GetFontSize()" >🍌</div>
             }
             </text>;
         }
+
+        RenderFragment GenerujPodpowiedzi()
+        {
+            return 
+            @<div style="display:flex;flex-direction:column;align-items:start">
+                @foreach(string podpowiedz in Podpowiedzi)
+                {
+                    <span>@podpowiedz</span>
+                }
+            </div>;
+
+        }
+        string GetFontSize() => $"font-size:{(0.8 + Random.Shared.NextDouble()).ToString("0.0",CultureInfo.InvariantCulture)}rem;";
 }
