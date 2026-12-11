@@ -3,7 +3,7 @@
 public class StyleValues
 {
     public FlexAlignSelf AlignSelf { get; set; }
-
+    public double FontSize { get; set; } = 1; // em
     public bool UseFixedWidth { get; set; } = false;
     public int Width { get; set; } = 100;// Random.Shared.Next(30,100);
 

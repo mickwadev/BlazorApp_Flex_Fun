@@ -29,6 +29,9 @@
 </div>
 
  <button @onclick="ResetowankoWartosci">Resetuj wartości </button>
+<button @onclick="ToggleFixedWidthForAllItems">@(FixedWidth ? "bez width" : "z width")</button>
+<button @onclick="ToggleFixedHeightForAllItems">@(FixedHeight ? "bez height" : "z height")</button>
+<button @onclick="RandomFontSizeForAllItems">@(RandomFontSize ? "bez" : "z")</button>
 
 <div class="rameczka" style="@GenerateStyle()">
     @foreach(OpcjeRamki or in initialFrames)
@@ -113,7 +116,14 @@
             new OpcjeRamki(){Owocek = "🍒", Style = InitValues(), Id=2 },
             new OpcjeRamki(){Owocek = "🍋", Style = InitValues(), Id=3 },
             new OpcjeRamki(){Owocek = "🍌", Style = InitValues(), Id=4 },
-            new OpcjeRamki(){Owocek = "🥝", Style = InitValues(), Id=5 }
+            new OpcjeRamki(){Owocek = "🍍", Style = InitValues(), Id=5 },
+            new OpcjeRamki(){Owocek = "🥝", Style = InitValues(), Id=6 },
+            new OpcjeRamki(){Owocek = "🍊", Style = InitValues(), Id=7 },
+            new OpcjeRamki(){Owocek = "🍇", Style = InitValues(), Id=8 },
+            new OpcjeRamki(){Owocek = "🍓", Style = InitValues(), Id=9 },
+            new OpcjeRamki(){Owocek = "🍉", Style = InitValues(), Id=10 },
+            new OpcjeRamki(){Owocek = "🍈", Style = InitValues(), Id=11 },
+            new OpcjeRamki(){Owocek = "🍐", Style = InitValues(), Id=12 }
         };
         return ramki;
     }
@@ -121,5 +131,40 @@
     private void ShowHint(string hint)
     {
         this.hint = FlexHelpers.EnumToCss(hint);
+    }
+
+    private bool FixedWidth = false;
+    private bool FixedHeight = false;
+    private bool RandomFontSize = false;
+    private void ToggleFixedWidthForAllItems()
+    {
+        FixedWidth = !FixedWidth;
+        foreach(var fr in initialFrames)
+        {
+            var newSize = Random.Shared.Next(20, 100);
+            fr.Style.UseFixedWidth = FixedWidth;
+            fr.Style.Width = newSize;
+        }
+    }
+    private void RandomFontSizeForAllItems()
+    {
+        RandomFontSize = !RandomFontSize;
+        foreach(var fr in initialFrames)
+        {
+            var newSize = 1.0 + (RandomFontSize ? Random.Shared.NextDouble() : 0);
+            
+            fr.Style.FontSize = newSize;
+        }
+    }
+
+    private void ToggleFixedHeightForAllItems()
+    {
+        FixedHeight = !FixedHeight;
+        foreach (var fr in initialFrames)
+        {
+            var newSize = Random.Shared.Next(20, 100);
+            fr.Style.UseFixedHeight = FixedHeight;
+            fr.Style.Height = newSize;
+        }
     }
 }

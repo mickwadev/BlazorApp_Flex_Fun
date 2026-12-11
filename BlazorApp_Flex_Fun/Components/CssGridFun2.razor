@@ -1,0 +1,38 @@
+﻿<div class="kontrolki">
+    <input type="range" min="1" max="30" step="0.1" @bind="Szerokosc" @bind:event="oninput" />
+    <input type="range" min="1" max="30" step="0.1" @bind="Wysokosc" @bind:event="oninput" />
+    <textarea rows="4" cols="50" @bind="GridCss" @bind:event="oninput" style="background-color:#222;color:aliceblue;" ></textarea>
+    <div id="podpowiadajka">
+        <div class="znak-zapytania">❔</div>
+        <div class="podpowiedzi" >:)</div>
+    </div>
+
+
+</div>
+<div class="rodzic" style="--szerokosc:@SzerokoscRem;--wysokosc:@WysokoscRem;">
+    <div class="siatka" style="@GridCss">
+            @Zawartosc();
+    </div>
+</div>
+
+@code {
+
+        string SzerokoscRem => Szerokosc + "rem";
+        string WysokoscRem => Wysokosc + "rem";
+        string GridCss = string.Empty;
+
+        // Jesli nie ustawię wartości początkowej, to suwak ustawi się w połowie.
+        // To zadziała teraz i ustawi na 2.5, przeglądarka sama to sobie sparsuje.
+        string Szerokosc="2.5";
+        string Wysokosc="2.5";
+
+        RenderFragment Zawartosc()
+        {
+            return@<text>
+            @for(int i=0;i<10;i++)
+            {
+                    <span>🍌</span>
+            }
+            </text>;
+        }
+}

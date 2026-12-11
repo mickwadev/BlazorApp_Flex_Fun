@@ -62,7 +62,7 @@ public static class FlexHelpers
         {
             sb.AppendHtmlNewLine($"height: {sv.Height}");
         }
-
+        sb.Append($"font-size:{sv.FontSize}em;");
         sb.Append($"align-self:{sv.AlignSelf}");
         return (MarkupString) sb.ToString();
     }
@@ -84,6 +84,7 @@ public static class FlexHelpers
         {
             sb.Append($"height: {sv.Height}px; ");
         }
+        sb.Append($"font-size:{sv.FontSize.ToString("0.0",CultureInfo.InvariantCulture)}em;");
         sb.Append($"align-self:{EnumToCss(sv.AlignSelf)}");
         return sb.ToString();
     }

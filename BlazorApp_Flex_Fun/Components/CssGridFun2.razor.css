@@ -1,0 +1,57 @@
+.rodzic
+{
+    /* i teraz w blazorze mogę sobie ustawić w stylu tylko --szerokosc i --wysokosc */
+    width:var(--szerokosc,"15rem");
+    height:var(--wysokosc,"15rem");
+    border:2px solid #ffd800;
+}
+
+.siatka
+{
+    display:grid;
+}
+
+#podpowiadajka
+{
+    --rozmiar: 2rem;
+    color:aliceblue;
+}
+
+#podpowiadajka > .znak-zapytania
+{
+    border: 2px solid #ffd800;
+    border-radius:5px;
+    width:var(--rozmiar);
+    height:var(--rozmiar);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.znak-zapytania{
+
+    border: 2px solid #31b3e5;
+    transition-property:rotate, scale;
+    transition-duration:0.2s;
+    transition-delay:0.1s;
+    transition-timing-function:ease-out;
+}
+
+.znak-zapytania:hover
+{
+    rotate:30deg;
+    scale: 1.3;
+}
+
+.znak-zapytania + .podpowiedzi
+{
+    /*visibility:hidden;*/
+    opacity:0;
+    transition: opacity 0.3s ease;
+}
+
+ .znak-zapytania:hover + .podpowiedzi
+ {
+       /*visibility:visible;*/
+       opacity:1;
+ }

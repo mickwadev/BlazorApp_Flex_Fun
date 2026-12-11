@@ -16,7 +16,8 @@ public static class Hints
             "Bahaves in different way if there is 'wrap' or 'no-wrap'.",
             "When 'no-wrap' is selected, it changes allignment in cross axis for whole container, for example stretch will fill whole container",
             "When 'wrap' is selected, it changes allignment for each individual flex line/row, for example stretch will fill line to highest element in line/row",
-            "Under the hood, align-items is just align-self for each item"
+            "Under the hood, align-items is just align-self for each item",
+            "Difference between start a flex-start is only when wrap-reverse is set."
         },
 
         ["flex-align-content"] = new()

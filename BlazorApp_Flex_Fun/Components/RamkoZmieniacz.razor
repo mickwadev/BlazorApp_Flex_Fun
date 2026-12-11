@@ -4,6 +4,8 @@
 
 @if (Opcje is not null)
 {
+    <div style="color:floralwhite; border:2px solid #8ee7de;display:inline-block;">
+
     <p> @Opcje.Owocek</p>
     <div style="display:block;width:344px; height:25px;">
         <label >Use fixed width? 
@@ -42,7 +44,7 @@
     }
     </div>
 
-    // Here I must invoke callback to inform parent about change:
+    @* Here I must invoke callback to inform parent about change: *@
     <div class="controls">
         
         <label>flex-basis<input type="checkbox" @bind="Opcje.Style.UseFixedFlexBasis" @bind:after="async () => { await OpcjeChanged.InvokeAsync(Opcje); }" /> </label>
@@ -77,6 +79,7 @@
     </InputRadioGroup>
     </div>
     
+    </div>
     
 }
 
