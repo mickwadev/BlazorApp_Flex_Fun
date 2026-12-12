@@ -9,6 +9,8 @@
 .siatka
 {
     display:grid;
+    width:auto;
+    height:auto;
 }
 
 #podpowiadajka
@@ -16,6 +18,7 @@
     --rozmiar: 2rem;
     color:aliceblue;
 }
+
 
 #podpowiadajka > .znak-zapytania
 {
@@ -55,4 +58,11 @@
  {
        /*visibility:visible;*/
        opacity:1;
+ }
+
+ .broccoli
+ {
+     border:2px solid #b6ff00;
+     width:auto;
+     height:auto;
  }

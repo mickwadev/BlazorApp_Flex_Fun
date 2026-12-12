@@ -7,6 +7,7 @@ public partial class CssGridFun2
         "grid-template-columns",
         "grid-auto-flow",
         "grid-template-columns:repeat(3, minmax(60px, 200px))",
+        "max-content"
         ];
 
 

@@ -1,0 +1,19 @@
+.calosc *
+{
+    box-sizing:border-box;
+}
+.kontrolki {
+    & textarea {
+        background-color: #4b4b4b;
+        color:azure;
+    }
+}
+
+.rodzic{
+    border:1px solid #b6ff00;
+}
+
+.dzieciak{
+    font-size:4rem;
+    border:2px solid white;
+}

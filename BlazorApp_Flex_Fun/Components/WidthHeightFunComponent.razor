@@ -1,0 +1,20 @@
+﻿<div class="calosc">
+
+<div class="kontrolki">
+    <textarea rows="5" cols="70" @bind="cssRodzica" @bind:event="oninput"/>
+    <textarea rows="5" cols="70" @bind="cssDziecka" @bind:event="oninput"/>
+</div>
+
+<div class="rodzic" style="@cssRodzica" >
+    <div class="dzieciak" style="@cssDziecka">
+            <span>🍆</span>
+            <span style="font-size:1rem;">🥕</span>
+    </div>
+</div>
+</div>
+
+@code {
+    string cssRodzica = string.Empty;
+    string cssDziecka = string.Empty;
+
+}
