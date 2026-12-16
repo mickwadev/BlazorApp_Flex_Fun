@@ -1,0 +1,33 @@
+@charset "UTF-8";
+/* CSS for ScrollAnimationComponent component */
+.top-menu {
+  position: sticky;
+  top: 0px;
+  /*both decyduje jak elementy wyglądaja poza animacją*/
+  animation: menuuu linear both;
+  animation-timeline: scroll();
+  animation-range: 60px 61px;
+  border: 2px solid #ffd800;
+  height: 60px;
+}
+
+@keyframes menuuu {
+  from {
+    color: red;
+  }
+  to {
+    color: blue;
+  }
+}
+.odstępusiak {
+  padding: 0px;
+  margin: 0px;
+}
+
+.duuuzy {
+  width: 10%;
+  height: 2000px;
+  border: 2px solid #7000c7;
+}
+
+/*# sourceMappingURL=ScrollAnimationComponent.razor.css.map */
