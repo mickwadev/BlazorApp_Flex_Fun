@@ -31,3 +31,14 @@
     height: 2000px;
     border: 2px solid #7000c7;
 }
+
+
+
+.najazd {
+    transition: translate 0.2s ease, scale .2s ease-in-out;
+
+    &:hover {
+        /*To przestawia o 100% swojego rozmiaru a nie rozmkaru rodzica */
+        translate: 100%;
+    }
+}

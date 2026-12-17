@@ -1,0 +1,17 @@
+﻿.animka-kolor-tekstu {
+    animation: ttt 1s linear;
+    animation-timeline:scroll();
+}
+
+@keyframes ttt{
+    0%{
+        color:white;
+    }
+    2%{
+        color:green;
+    }
+}
+
+
+
+

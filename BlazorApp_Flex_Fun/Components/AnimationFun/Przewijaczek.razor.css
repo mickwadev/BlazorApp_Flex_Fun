@@ -1,0 +1,74 @@
+    /*
+        scroll - zawsze pokazuje scrollbary
+        auto - pokazuje scrollbary tylko kiedy trzeba 
+    */
+.rodzic{
+    position:sticky;
+    top:0px;
+    overflow:auto;
+    box-sizing:content-box;
+    width:200px;
+    height:100px;
+    animation:wlasnoramkowanie 1s linear forwards;
+    animation-timeline: scroll(self inline);
+}
+
+@keyframes wlasnoramkowanie{
+    from {
+        border: 5px solid #ff0000;
+    }
+
+    to {
+        border: 5px solid #b6ff00;
+    }
+}
+.dzieciak{
+    box-sizing:border-box;
+    width:400px;
+    height:100%;
+    border: 6px solid #0259e1;
+}
+
+    /*inline powoduje, że animacja scrolluje się horizontal*/
+
+.ramkakolor {
+    animation: ramokowanie 1s ease, kolorek-literek 1s linear;
+    /*root - scroll strony
+        nearest - najbliższy
+        self - własny pasek (element musi mieć pasek)
+    */
+    animation-timeline:  scroll(nearest inline), scroll(root);
+}
+
+.literkolor{
+
+}
+
+
+@keyframes ramokowanie{
+    from{
+
+    border: 6px solid #0259e1;
+    }
+    to{
+    border: 1px solid #ffd800;
+
+    }
+}
+
+@keyframes kolorek-literek{
+    0%{
+        color:#ff0000;
+    }
+    50%{
+        color:#b6ff00
+    }
+    100%{
+        color:#0259e1
+    }
+}
+
+.mors{
+    position:sticky;
+    left:10px;
+}

@@ -1,0 +1,39 @@
+﻿.animka{
+    animation: ramka-kolory 1s linear forwards;
+}
+
+.animka:hover{
+    animation-play-state:paused;
+}
+
+@keyframes ramka-kolory{
+    0%{
+        border:7px#0094ff solid;
+    }
+    100%
+    {
+        border: 7px #ffd800 solid;
+    }
+}
+
+
+
+@keyframes obrocik {
+    from{
+        rotate: 0deg;
+    }
+    to{
+        rotate: 33deg;
+   }
+}
+
+@keyframes ramka-radius{
+    0%,100%{
+        border-radius:0px;
+    }
+    50%{
+        border-radius:20px;
+    }
+}
+
+
