@@ -1,0 +1,55 @@
+﻿.ramka
+{
+    border:2px solid yellow;
+    animation: kolor-czcionki 1s linear;
+    animation-timeline: view(block 50% 20%);
+}
+
+
+
+@keyframes kolor-czcionki
+{
+    from{
+        color:white;
+    }
+    to{
+        color:blue;
+    }
+}
+
+.zaslaniacz-gora{
+    position:fixed;
+    width:100%;
+    height:40%;
+    background-color:#ff6a0040;
+}
+
+.zaslaniacz-dol{
+    position: fixed;
+    bottom:0;
+    width:100%;
+    height:50%;
+    background-color:#ff6a0040;
+
+}
+
+.paseczek{
+    background-color:#137ebd;
+    animation: szerokosc 1s linear;
+    animation-fill-mode: backwards;
+    height:20px;
+    width:100px;
+    animation-timeline: view(40% 50%);
+    border:2px solid red;
+    box-sizing:border-box;
+}
+@keyframes szerokosc{
+    from{
+        width:0px;
+        background-color:#4cff00;
+    }
+    to{
+        width:100px;
+        background-color:yellow;
+    }
+}
