@@ -1,10 +1,11 @@
 ﻿
 
-<div class="wysoki" >
+<div class="wysoki" style="height:@Wysokosc" >
 
 </div>
 
 
 @code {
-
+    [Parameter, EditorRequired]
+    public string Wysokosc { get; set; } = "100vh;";
 }

@@ -1,8 +1,14 @@
-﻿.ramka
+﻿.zmienne
+{
+    --gorny-zakres:40vh;
+    --dolny-zakres:40vh;
+}
+
+.ramka
 {
     border:2px solid yellow;
-    animation: kolor-czcionki 1s linear;
-    animation-timeline: view(block 50% 20%);
+  /*  animation: kolor-czcionki 1s linear;
+    animation-timeline: view(block 50% 20%);*/
 }
 
 
@@ -19,16 +25,17 @@
 
 .zaslaniacz-gora{
     position:fixed;
+    top:0;
     width:100%;
-    height:40%;
-    background-color:#ff6a0040;
+    height:var(--gorny-zakres);
+    background-color:#6a004040;
 }
 
 .zaslaniacz-dol{
     position: fixed;
     bottom:0;
     width:100%;
-    height:50%;
+    height:var(--dolny-zakres);
     background-color:#ff6a0040;
 
 }
@@ -36,10 +43,12 @@
 .paseczek{
     background-color:#137ebd;
     animation: szerokosc 1s linear;
-    animation-fill-mode: backwards;
+    animation-fill-mode:none;
+    /*animation-fill-mode: backwards;*/
     height:20px;
     width:100px;
-    animation-timeline: view(40% 50%);
+    animation-timeline: view( var(--gorny-zakres) var(--dolny-zakres));
+    
     border:2px solid red;
     box-sizing:border-box;
 }
