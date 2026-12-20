@@ -1,0 +1,49 @@
+.rodzic 
+{
+    border:2px solid #ffd800;
+    width:222px;
+    height:222px;
+    overflow:auto;
+    scroll-timeline-name: --kokos;
+    scroll-timeline-axis: block;     /*domyślnie, ale dodałem żeby było wiadomo że coś takiego istnieje*/
+    /* Element może sam korzystać z własnej animacji: */
+    animation: zakrz 42ms linear;
+    animation-timeline: --kokos;
+}
+
+.dzieciak{
+    border:2px solid #00ffff;
+    width:30px;
+    height:500px;
+ }
+
+.dodatkowy{
+    margin:22px;
+    height:12px;
+    width:100px;
+    border:2px solid #ff6a00;
+}
+.paseczek{
+    background-color: #4cff00;
+    height:100%;
+    animation: wypelnienie 42ms linear both;
+    animation-timeline: --kokos;
+}
+
+@keyframes wypelnienie{
+    0%{
+        width:0%;
+    }
+    100%{
+        width:100%;
+    }
+}
+
+@keyframes zakrz{
+    from{
+        border-radius:0px;
+    }
+    to{
+        border-radius:15px;
+    }
+}
