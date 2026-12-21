@@ -1,24 +1,27 @@
 @charset "UTF-8";
+/*@use "Gridzik1.css";*/
 .siatka {
+  /*
+      Można mieć nazwane linie wewnątrz []
+      Jedna linia może mieć kilka nazw odzielonych spacją
+  */
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: [lewa-krawedz suchar-start] 50px [poczatek-tresci] repeat(2, 1fr) [koniec-tresci suchar-end] 50px [prawa-krawedz];
+  grid-template-rows: 30px 30px [kokos-start] 24px 24px 24px [kokos-end];
+  grid-auto-rows: 24px;
 }
 
 .caly-rzad {
-  /*Od której LINII między kolumnami się zaczyna i na której kończy
-       1 ← to jest lewa krawędź
-      -1 ← to jest prawa krawędź
-  */
-  grid-column: 1/-1;
+  grid-column: lewa-krawedz/prawa-krawedz;
 }
 
 .dwa-dwa {
   border: 2px solid #4cff00;
-  grid-column: 2/4;
-  grid-row: 2/4;
+  grid-column: suchar;
+  grid-row: kokos;
 }
 
+/*Jeśli jest zachowana konwencja nazwy 'nazwa-start' 'nazwa-end' to można od do stosować nazwanego obszaru*/
 .ramka {
   border: 2px solid #ffd800;
   width: 320px;

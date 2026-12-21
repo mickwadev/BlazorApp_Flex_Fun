@@ -1,1 +1,1 @@
-{"version":3,"sourceRoot":"","sources":["Gridzik1.css","Ramki.css"],"names":[],"mappings":";AAEA;EACI;EACA;EACA;;;AAKJ;AACI;AAAA;AAAA;AAAA;EAIA;;;AAGJ;EACI;EACA;EACA;;;ACrBJ;EACI;EACA;EACA;;;AAGJ;EACI","file":"Griddd1.razor.css"}
+{"version":3,"sourceRoot":"","sources":["Griddd1.razor.scss","Gridzik2.css","Ramki.css"],"names":[],"mappings":";AAAA;ACAA;AACI;AAAA;AAAA;AAAA;EAIA;EACA;EACA;EACA;;;AAGJ;EAEE;;;AAIF;EACI;EACA;EACA;;;AAEI;ACtBR;EACI;EACA;EACA;;;AAGJ;EACI","file":"Griddd1.razor.css"}

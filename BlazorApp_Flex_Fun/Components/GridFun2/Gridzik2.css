@@ -1,0 +1,23 @@
+﻿.siatka {
+    /*
+        Można mieć nazwane linie wewnątrz []
+        Jedna linia może mieć kilka nazw odzielonych spacją
+    */
+    display: grid;
+    grid-template-columns: [lewa-krawedz suchar-start] 50px [poczatek-tresci] repeat(2,1fr) [koniec-tresci suchar-end] 50px [prawa-krawedz];
+    grid-template-rows: 30px 30px [kokos-start] 24px 24px 24px [kokos-end];
+    grid-auto-rows: 24px;
+}
+
+.caly-rzad
+{
+  grid-column: lewa-krawedz / prawa-krawedz
+
+}
+
+.dwa-dwa{
+    border:2px solid #4cff00;
+    grid-column:suchar;
+    grid-row:kokos;
+}
+        /*Jeśli jest zachowana konwencja nazwy 'nazwa-start' 'nazwa-end' to można od do stosować nazwanego obszaru*/
