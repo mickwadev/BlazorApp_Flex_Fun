@@ -1,0 +1,23 @@
+﻿ 
+
+.siatka {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(4,1fr);
+}
+
+ 
+
+.caly-rzad {
+    /*Od której LINII między kolumnami się zaczyna i na której kończy
+         1 ← to jest lewa krawędź
+        -1 ← to jest prawa krawędź
+    */
+    grid-column: 1/-1;
+}
+
+.dwa-dwa {
+    border: 2px solid #4cff00;
+    grid-column: 2/4;
+    grid-row: 2/4;
+}
