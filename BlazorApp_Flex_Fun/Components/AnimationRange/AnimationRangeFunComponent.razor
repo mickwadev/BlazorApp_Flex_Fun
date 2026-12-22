@@ -1,0 +1,26 @@
+﻿<div class="rodzic">
+    <div class="setka"/>
+    <div class="dzieciak"/>
+    <div class="setka"/>
+</div>
+
+<div class="paseczek">
+    <div class="wypelnienie" style="@(zakr)" />
+</div>
+<InputRadioGroup @bind-Value="zakr">
+    @foreach(string zakres in zakresy)
+    {
+        <label>
+            <InputRadio Value="zakres"/> @zakres
+        </label>
+    }
+</InputRadioGroup>
+@code{
+    private string[] zakresy = [
+        "animation-range:0px 100px;", // pierwsze 100 px;
+        "animation-range-start:0px; animation-range-end:100px;",
+        "animation-range:calc(100% - 100px) 100%;" // ostatnie 100px
+    ];
+
+    string zakr = string.Empty;
+}

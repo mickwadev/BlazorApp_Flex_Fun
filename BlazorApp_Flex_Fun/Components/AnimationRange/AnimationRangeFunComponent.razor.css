@@ -1,0 +1,47 @@
+.rodzic{
+    width:200px;
+    height:200px;
+    border:2px solid #ffd800;
+    overflow:auto;
+    scroll-timeline-axis:block;
+    scroll-timeline-name:--roodzic;
+}
+
+
+.dzieciak{
+    width:auto;
+    height:400px;
+    border:2px solid #b6ff00;
+}
+
+.setka{
+    width:auto;
+    height:100px;
+    border:2px solid #4800ff;
+    box-sizing:border-box;
+}
+
+.paseczek{
+    height:25px;
+    width:100px;
+    border:2px solid #b6ff00;
+}
+
+.wypelnienie 
+{
+    /*animation musi być pierwsze bo nadpisuje animation-timeline, mimo, że nie można go ustawić w animation*/
+    animation: postep 42ms linear both;
+    animation-timeline: --roodzic;
+    /*animation-range: 0px 100px;*/
+    background-color: green;
+    height:100%;
+}
+
+@keyframes postep{
+    from{
+        width:0%;
+    }
+    to {
+        width: 100%;
+    }
+}
