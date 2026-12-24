@@ -1,0 +1,53 @@
+﻿<div class="rodzic" >
+    <div class="przezroczysty gora"/>
+    <div class="przezroczysty dol"/>
+    <div class="przewijany">
+        <div class="spory"/>
+        <div class="elem" style="height:@(wysokosc)px;"/>
+        <div class="spory"/>
+    </div>
+</div>
+
+<div class="paseczek">
+    <div class="wypelnienie" style="@(wybranyZakres)" />
+    @* <div class="linijka" style="width:@(szerokosc)px;"/> *@
+</div>
+<span>@wysokosc</span>
+
+<div style="display:flex;flex-direction:column;align-items:flex-start;color:aliceblue;">
+
+<InputRadioGroup @bind-Value="wybranyZakres">
+    @foreach(var animationRange in animationRangeExamples)
+    {
+        <label>
+            <InputRadio Value="@animationRange"/> @animationRange
+        </label>
+    }
+    </InputRadioGroup>
+</div>
+
+<input type="range" min="10" max="300" step="1" @bind="wysokosc" @bind:event="oninput" />
+<input type="range" min="10" max="50" step="1" @bind="szerokosc" @bind:event="oninput" />
+
+@code{
+    string wysokosc = "20";
+    string szerokosc = "20";
+
+    string wybranyZakres = "";
+    string[] animationRangeExamples = [
+    "animation-range:entry 0% entry 100%;", // cała animacja trwa kiedy element wchodzi w obszar
+    "animation-range:exit 0% exit 100%;",   // cała animacja trwa kiedy element wychodzi z obszaru
+    "animation-range:entry 0% exit 100%",
+    "animation-range:contain 0% contain 100%",
+    "animation-range:contain 0% contain 50", // kiedy wyjdzie z dolnych 50% 
+    "animation-range:cover 0% cover 100%", // jak domyślny tryb (to samo co animation-range:cover;)
+    "animation-range:cover 0% cover 50%",
+    "animation-range:entry-crossing 0% entry-crossing 100%"
+    ];
+}
+@*
+    entry
+    exit
+    contain
+    cover ← entry contain exit
+*@

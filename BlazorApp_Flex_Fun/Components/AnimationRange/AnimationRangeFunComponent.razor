@@ -7,14 +7,16 @@
 <div class="paseczek">
     <div class="wypelnienie" style="@(zakr)" />
 </div>
-<InputRadioGroup @bind-Value="zakr">
-    @foreach(string zakres in zakresy)
-    {
-        <label>
-            <InputRadio Value="zakres"/> @zakres
-        </label>
-    }
-</InputRadioGroup>
+<div style="display:flex;flex-direction:column;align-items:flex-start;">
+    <InputRadioGroup @bind-Value="zakr">
+        @foreach(string zakres in zakresy)
+        {
+            <label>
+                <InputRadio Value="zakres"/> @zakres
+            </label>
+        }
+    </InputRadioGroup>
+</div>
 @code{
     private string[] zakresy = [
         "animation-range:0px 100px;", // pierwsze 100 px;

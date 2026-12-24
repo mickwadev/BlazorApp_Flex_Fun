@@ -1,0 +1,85 @@
+.rodzic {
+    width: 200px;
+    height: 200px;
+    border: 2px solid #bda000;
+    position:relative;
+    box-sizing:border-box;
+}
+.przewijany {
+    width: 100%;
+    height: 100%;
+    border: 0px solid #ffd800;
+    overflow: auto;
+    box-sizing:border-box;
+    position: relative;
+}
+
+.spory {
+    width: 100px;
+    height: 200px;
+    box-sizing:border-box;
+    border: 0px solid #808080;
+}
+
+/* To jest element */
+.elem
+{
+    width: 100px;
+    box-sizing:border-box;
+    border: 2px solid #0094ff;
+    view-timeline-name:--element;
+    view-timeline-axis:block;
+    view-timeline-inset:40px 40px;
+}
+
+.paseczek{
+    margin-left:20px;
+    margin-top:5px;
+    margin-bottom:12px;
+    width:100px;
+    height:8px;
+    border: 2px solid #2c9400;
+    
+}
+.wypelnienie{
+    height:100%;
+    background-color:#ffffff;
+    animation: wypelnienie 42ms linear both;
+    animation-timeline:--element;
+    /*animation-range:entry 20px entry 100%;*/
+}
+
+.przezroczysty{
+    background-color:#ff6a0040;
+    box-sizing:border-box;
+}
+
+.gora{
+    position:absolute;
+    top:0;
+    height:40px;
+    width:100%;
+}
+
+.dol {
+    position: absolute;
+    bottom: 0;
+    height: 40px;
+    width: 100%;
+}
+
+.linijka{
+    background-color:#4cff00;
+    height:6px;
+}
+
+@keyframes wypelnienie{
+    from{
+        width:0%;
+    }
+    to{
+        width:100%;
+    }
+}
+
+ 

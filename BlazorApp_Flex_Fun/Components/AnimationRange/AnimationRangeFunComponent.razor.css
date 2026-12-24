@@ -32,7 +32,7 @@
     /*animation musi być pierwsze bo nadpisuje animation-timeline, mimo, że nie można go ustawić w animation*/
     animation: postep 42ms linear both;
     animation-timeline: --roodzic;
-    /*animation-range: 0px 100px;*/
+    /* animation-range: 0px 100px; to sobie ustawiam radio buttonami */
     background-color: green;
     height:100%;
 }
